@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand palette */
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-peach: var(--peach);
+  --color-blue: var(--blue);
+  --color-yellow: var(--yellow);
+  --color-olive: var(--olive);
+  --color-terracotta: var(--terracotta);
+  --color-coral: var(--coral);
+  --color-brown: var(--brown);
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-hand: var(--font-caveat), ui-serif, cursive;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.6);
+  --radius-2xl: calc(var(--radius) * 2.2);
+  --radius-3xl: calc(var(--radius) * 3);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+
+  /* Core neutrals — warm ivory / cream */
+  --ivory: #fbf7ef;
+  --cream: #f3ecdd;
+  --background: #fbf7ef;
+  --foreground: #4a4038;
+
+  --card: #fefcf7;
+  --card-foreground: #4a4038;
+  --popover: #fefcf7;
+  --popover-foreground: #4a4038;
+
+  /* Brand hues */
+  --sage: #c6d0b3;
+  --sage-deep: #9aa985;
+  --peach: #f2c8a8;
+  --blue: #bcd7d4;
+  --yellow: #f4dfa2;
+  --olive: #c8ce93;
+  --terracotta: #c77d54;
+  --coral: #e79880;
+  --brown: #8a7862;
+
+  --primary: #c77d54;
+  --primary-foreground: #fdfaf3;
+  --secondary: #c6d0b3;
+  --secondary-foreground: #45483a;
+  --muted: #f0e8d8;
+  --muted-foreground: #8a7d6d;
+  --accent: #f2c8a8;
+  --accent-foreground: #5a4632;
+  --destructive: #c0553c;
+  --border: #e6dcc9;
+  --input: #e6dcc9;
+  --ring: #d3a480;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'kern', 'liga';
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  /* Soft paper texture using layered radial gradients */
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(199, 125, 84, 0.04) 0, transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(154, 169, 133, 0.05) 0, transparent 50%),
+      radial-gradient(circle at 50% 90%, rgba(244, 223, 162, 0.05) 0, transparent 50%);
+  }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Organic blob mask for imagery */
+  .mask-blob-1 {
+    border-radius: 62% 38% 46% 54% / 60% 54% 46% 40%;
+  }
+  .mask-blob-2 {
+    border-radius: 42% 58% 63% 37% / 47% 42% 58% 53%;
+  }
+  .shadow-soft {
+    box-shadow: 0 20px 60px -25px rgba(122, 106, 82, 0.35);
+  }
+  .shadow-lift {
+    box-shadow: 0 30px 80px -30px rgba(122, 106, 82, 0.45);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
