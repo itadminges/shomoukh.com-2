@@ -1,151 +1,211 @@
-import type { Metadata } from "next"
-import { PageHeader } from "@/components/page-header"
-import { Reveal, RevealGroup, RevealItem } from "@/components/reveal"
-import { SectionLabel, PillLink } from "@/components/pill-link"
-import { Faq, type FaqItem } from "@/components/faq"
-import { CalendarHeart, ClipboardList, HandHeart, Sparkles } from "lucide-react"
+"use client"
 
-export const metadata: Metadata = {
-  title: "Admissions",
-  description:
-    "Joining the Shomoukh family is warm and simple. Learn our gentle admissions steps, tuition approach and answers to common questions.",
-}
-
-const steps = [
-  {
-    icon: CalendarHeart,
-    title: "Book a visit",
-    text: "Come see our spaces, meet our team and feel the warmth. Tours are relaxed, unhurried and full of tea.",
-  },
-  {
-    icon: ClipboardList,
-    title: "Share your story",
-    text: "Tell us about your child — their rhythms, their loves, their little quirks. We build care around each family.",
-  },
-  {
-    icon: HandHeart,
-    title: "Gentle settling",
-    text: "We ease your child in slowly, at their pace, with a familiar key educator beside them every step.",
-  },
-  {
-    icon: Sparkles,
-    title: "Welcome home",
-    text: "Your child joins our little community, and a beautiful new chapter of their story begins.",
-  },
-]
-
-const faqs: FaqItem[] = [
-  {
-    q: "What ages do you welcome?",
-    a: "We care for children from 3 months to 5 years, across four age-based programs designed for exactly how children grow at each stage.",
-  },
-  {
-    q: "What are your hours?",
-    a: "We're open Monday to Friday, 7:30am to 6:00pm, with full-day and half-day options as well as flexible care to suit your family's needs.",
-  },
-  {
-    q: "How does settling in work?",
-    a: "Settling is gentle and gradual. We start with short shared visits and slowly extend, always led by your child's comfort and paired with a dedicated key educator.",
-  },
-  {
-    q: "What is your approach to food?",
-    a: "We serve wholesome, seasonal meals prepared fresh each day. Mealtimes are calm, social moments — we sit, talk and enjoy food together.",
-  },
-  {
-    q: "Do you follow a specific philosophy?",
-    a: "Yes — we're inspired by the Reggio Emilia approach, viewing children as capable and curious, with the environment as their third teacher.",
-  },
-  {
-    q: "How do I secure a place?",
-    a: "Places are limited to keep our groups small and intimate. After your visit, we'll guide you through a simple registration and a small deposit to hold your spot.",
-  },
-]
+import { useState } from "react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import {
+  CheckCircle2,
+  FileText,
+  Calendar,
+  ArrowRight,
+  UserCheck,
+  ShieldCheck,
+  HeartHandshake,
+  Sparkles,
+  ClipboardList
+} from "lucide-react"
+import { BookATourModal } from "@/components/book-a-tour-modal"
+import { AdmissionsCTASection } from "@/components/admissions-cta-section"
 
 export default function AdmissionsPage() {
+  const [tourModalOpen, setTourModalOpen] = useState(false)
+
+  const steps = [
+    {
+      step: "01",
+      title: "Book a Campus Tour",
+      description:
+        "Visit Shomoukh nursery school together with your child during working hours to experience our ateliers and natural learning spaces firsthand.",
+      actionLabel: "Schedule Tour",
+      actionType: "modal"
+    },
+    {
+      step: "02",
+      title: "Submit Online Application",
+      description:
+        "Submit your child's details, health records, and family preferences through our convenient online admissions portal.",
+      actionLabel: "Apply Online",
+      actionHref: "/apply-online"
+    },
+    {
+      step: "03",
+      title: "Secure Your Enrollment",
+      description:
+        "Upon application review and space confirmation, proceed with initial term registration to lock in your child's place.",
+      actionLabel: "Contact Admissions",
+      actionHref: "/contact"
+    }
+  ]
+
+  const requiredDocuments = [
+    "Child's Birth Certificate Copy",
+    "Child's Passport & Resident Identity Card",
+    "Parent/Guardian Passport & Civil IDs",
+    "Up-to-Date Immunization / Vaccination Record",
+    "4 Recent Passport-Sized Photographs",
+    "Completed Emergency & Health Disclosure Form"
+  ]
+
   return (
-    <>
-      <PageHeader
-        eyebrow="join our family"
-        title="A warm, simple welcome."
-        description="Choosing where your child spends their earliest years is a big, tender decision. We make the journey to Shomoukh gentle and clear."
-      />
+    <div className="min-h-screen bg-[#FCFAF7] font-sans pt-20">
+      {/* 01. Page Hero */}
+      <section className="bg-gradient-to-b from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 text-[#123B43] py-20 sm:py-24 lg:py-28 pt-28 sm:pt-36 border-b border-[#E2E6E7] relative overflow-hidden">
+        <div className="absolute top-0 right-10 w-96 h-96 bg-[#F0A080]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Steps */}
-      <section className="mx-auto max-w-6xl px-6 py-12 md:py-20">
-        <Reveal className="text-center">
-          <SectionLabel className="justify-center">how it works</SectionLabel>
-          <h2 className="mt-4 font-serif text-4xl text-foreground md:text-5xl">Four gentle steps</h2>
-        </Reveal>
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
+          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#F0A080]" />
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
+              ADMISSIONS & REGISTRATION
+            </span>
+          </div>
 
-        <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => {
-            const Icon = step.icon
-            return (
-              <RevealItem key={step.title}>
-                <div className="relative flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-soft">
-                  <span className="font-hand text-3xl text-coral">0{i + 1}</span>
-                  <span
-                    className="mt-3 flex size-12 items-center justify-center rounded-2xl"
-                    style={{ backgroundColor: ["var(--peach)", "var(--sage)", "var(--blue)", "var(--yellow)"][i] }}
-                  >
-                    <Icon className="size-6 text-foreground/70" />
-                  </span>
-                  <h3 className="mt-4 font-serif text-xl text-foreground">{step.title}</h3>
-                  <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-                </div>
-              </RevealItem>
-            )
-          })}
-        </RevealGroup>
-      </section>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
+            Begin Your Child's Journey at Shomoukh
+          </h1>
 
-      {/* Tuition */}
-      <section className="relative overflow-hidden bg-cream py-20 md:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:items-center">
-          <Reveal>
-            <SectionLabel>a note on tuition</SectionLabel>
-            <h2 className="mt-4 text-balance font-serif text-4xl text-foreground md:text-5xl">
-              Thoughtful care, transparently priced.
-            </h2>
-            <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
-              Tuition varies by program and schedule. Every plan includes fresh daily meals, all learning materials, outdoor and studio sessions, and regular family updates. We&apos;ll share a clear, personalised breakdown during your visit.
-            </p>
-            <div className="mt-8">
-              <PillLink href="/contact">Request pricing</PillLink>
-            </div>
-          </Reveal>
+          <p className="text-base sm:text-xl text-[#385E65] max-w-3xl leading-relaxed font-medium">
+            Admissions are offered on an ongoing basis. While main registration takes place prior to the academic year, we welcome applications year-round subject to space availability.
+          </p>
 
-          <Reveal delay={0.15}>
-            <div className="grid gap-4">
-              {[
-                { label: "Fresh, seasonal daily meals", tint: "var(--peach)" },
-                { label: "All materials & the atelier", tint: "var(--sage)" },
-                { label: "Outdoor & forest sessions", tint: "var(--olive)" },
-                { label: "Weekly family journals", tint: "var(--blue)" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-4 shadow-soft"
-                >
-                  <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: item.tint }} />
-                  <span className="text-foreground/80">{item.label}</span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          <div className="pt-2 flex flex-wrap gap-4 items-center">
+            <Button
+              onClick={() => setTourModalOpen(true)}
+              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+            >
+              <Calendar className="w-4 h-4" />
+              Book a Visit
+            </Button>
+            <Link href="/apply-online">
+              <Button
+                variant="outline"
+                className="border-[#123B43]/20 text-[#123B43] hover:border-[#123B43] text-xs uppercase tracking-wider font-bold px-7 py-3.5 rounded-lg transition-all flex items-center gap-2"
+              >
+                <FileText className="w-4 h-4 text-[#F0A080]" />
+                Apply Online Now
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-6 py-20 md:py-28">
-        <Reveal className="text-center">
-          <SectionLabel className="justify-center">gentle answers</SectionLabel>
-          <h2 className="mt-4 font-serif text-4xl text-foreground md:text-5xl">Questions, answered</h2>
-        </Reveal>
-        <Reveal delay={0.1} className="mt-12">
-          <Faq items={faqs} />
-        </Reveal>
+      {/* 02. Welcome Banner */}
+      <section className="py-20 lg:py-24 border-b border-[#E2E6E7] bg-white">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
+          <div className="bg-gradient-to-r from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 p-8 lg:p-12 rounded-3xl border border-[#F0A080]/30 shadow-lg space-y-4">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
+              WELCOME FAMILIES
+            </span>
+            <h2 className="text-3xl font-bold font-heading text-[#123B43]">
+              Join Our Diverse & Nurturing Community
+            </h2>
+            <p className="text-base text-[#385E65] leading-relaxed max-w-3xl">
+              Our dedicated admissions team looks forward to meeting your family. We offer full-time and flexible early education programs for children aged 6 months to 4 years within a safe, inspiring environment.
+            </p>
+          </div>
+        </div>
       </section>
-    </>
+
+      {/* 03. Three Steps to Enrollment */}
+      <section className="py-20 lg:py-28 bg-[#F5F6F6] border-b border-[#E2E6E7]">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
+              SIMPLE ENROLLMENT PROCESS
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
+              Three Easy Steps to Join
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {steps.map((st, idx) => (
+              <div
+                key={idx}
+                className="bg-white p-8 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-6 flex flex-col justify-between hover:border-[#F0A080] hover:shadow-xl transition-all duration-300 group"
+              >
+                <div className="space-y-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#123B43] text-[#F0A080] font-mono font-bold text-lg flex items-center justify-center shadow-md">
+                    {st.step}
+                  </div>
+                  <h3 className="text-2xl font-bold font-heading text-[#123B43]">
+                    {st.title}
+                  </h3>
+                  <p className="text-xs text-[#385E65] leading-relaxed">
+                    {st.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#E2E6E7]">
+                  {st.actionType === "modal" ? (
+                    <button
+                      onClick={() => setTourModalOpen(true)}
+                      className="text-xs uppercase tracking-wider font-bold text-[#F0A080] hover:text-[#E08E6E] flex items-center gap-1.5 transition-colors group-hover:translate-x-1 duration-300"
+                    >
+                      {st.actionLabel} <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <Link
+                      href={st.actionHref!}
+                      className="text-xs uppercase tracking-wider font-bold text-[#F0A080] hover:text-[#E08E6E] flex items-center gap-1.5 transition-colors group-hover:translate-x-1 duration-300"
+                    >
+                      {st.actionLabel} <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 04. Required Documentation */}
+      <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 bg-[#FBE8DF] px-3 py-1 rounded-full">
+              <ClipboardList className="w-3.5 h-3.5 text-[#F0A080]" />
+              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
+                CHECKLIST
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
+              Required Enrollment Documents
+            </h2>
+            <p className="text-base text-[#385E65]">
+              Please prepare copies of the following documents prior to final registration:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {requiredDocuments.map((doc, dIdx) => (
+              <div
+                key={dIdx}
+                className="bg-[#FFFDF9] p-5 rounded-xl border border-[#E2E6E7] flex items-center gap-3 shadow-xs hover:border-[#F0A080]/50 transition-colors"
+              >
+                <CheckCircle2 className="w-5 h-5 text-[#F0A080] shrink-0" />
+                <span className="text-sm font-bold text-[#123B43]">{doc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05. Admissions CTA */}
+      <AdmissionsCTASection />
+
+      <BookATourModal isOpen={tourModalOpen} onClose={() => setTourModalOpen(false)} />
+    </div>
   )
 }

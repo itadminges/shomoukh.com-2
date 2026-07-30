@@ -1,65 +1,40 @@
+import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
-import type { Metadata, Viewport } from 'next'
-import { Fraunces, Nunito, Caveat } from 'next/font/google'
-import { SmoothScroll } from '@/components/smooth-scroll'
-import { SiteNav } from '@/components/site-nav'
-import { SiteFooter } from '@/components/site-footer'
+import { Inter, Fredoka } from 'next/font/google'
 import './globals.css'
 
-const fraunces = Fraunces({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-fraunces',
-  display: 'swap',
-  axes: ['SOFT', 'WONK', 'opsz'],
-})
-
-const nunito = Nunito({
-  subsets: ['latin'],
-  variable: '--font-nunito',
+  variable: '--font-inter',
   display: 'swap',
 })
 
-const caveat = Caveat({
+const fredoka = Fredoka({
   subsets: ['latin'],
-  variable: '--font-caveat',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-fredoka',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://shomoukh.example.com'),
-  title: {
-    default: 'Shomoukh — For Early Childhood Education',
-    template: '%s · Shomoukh Nursery',
-  },
-  description:
-    'A Reggio Emilia inspired nursery where every child\u2019s story begins. Warm, nature-based early childhood education rooted in wonder, creativity and care.',
-  keywords: [
-    'nursery',
-    'early childhood education',
-    'Reggio Emilia',
-    'Montessori',
-    'preschool',
-    'childcare',
-    'Shomoukh',
-  ],
-  openGraph: {
-    title: 'Shomoukh — For Early Childhood Education',
-    description:
-      'A Reggio Emilia inspired nursery where every child\u2019s story begins.',
-    type: 'website',
-    images: ['/images/hero-classroom.png'],
-  },
-  generator: 'v0.app',
+  title: 'Shomoukh Early Childhood Education | Premium Early-Years Nursery Muscat',
+  description: 'A nurturing early-years environment where children develop confidence, curiosity, creativity and the skills to thrive. Reggio Emilia inspired education for ages 6 to 48 months in Muscat, Oman.',
   icons: {
-    icon: '/shomoukh-logo.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#fbf7ef',
-  userScalable: true,
-}
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
+import { PartnersSlider } from "@/components/partners-slider"
+import { SmoothScroll } from "@/components/smooth-scroll"
+import { ScrollProgress } from "@/components/scroll-progress"
+import { BackToTop } from "@/components/back-to-top"
 
 export default function RootLayout({
   children,
@@ -67,16 +42,19 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${nunito.variable} ${caveat.variable} bg-background`}
-    >
-      <body className="antialiased paper-texture min-h-screen">
-        <SmoothScroll />
-        <SiteNav />
-        <main>{children}</main>
-        <SiteFooter />
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+    <html lang="en" className={`${inter.variable} ${fredoka.variable} scroll-smooth`}>
+      <body className="font-sans antialiased bg-[#FCFAF7] text-[#252525] flex flex-col min-h-screen selection:bg-[#DE8F69] selection:text-white">
+        <SmoothScroll>
+          <ScrollProgress />
+          <BackToTop />
+          <Navbar />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <PartnersSlider />
+          <Footer />
+        </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   )
