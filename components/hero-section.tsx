@@ -30,6 +30,18 @@ export function HeroSection() {
         {/* Content Container */}
         <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 lg:px-12 pt-28 pb-16">
           <div className="max-w-2xl text-[#123B43] space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            {/* Header Brand Logo */}
+            <div className="inline-block">
+              <Image
+                src="/Shomoukh-01.png"
+                alt="Shomoukh Nursery School"
+                width={240}
+                height={75}
+                className="h-14 sm:h-16 w-auto object-contain"
+                priority
+              />
+            </div>
+
             {/* Main Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight leading-[1.1] text-[#123B43]">
               The First & Only Reggio Emilia Inspired Nursery School
@@ -41,7 +53,7 @@ export function HeroSection() {
             </p>
 
             {/* CTAs */}
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <Button
                 onClick={() => setTourModalOpen(true)}
                 className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-7 py-3.5 rounded-md transition-all shadow-md flex items-center gap-2"

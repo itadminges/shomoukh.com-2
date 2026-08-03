@@ -65,7 +65,7 @@ export function Navbar() {
             {/* Desktop Navigation */}
             <div className="hidden xl:flex items-center gap-6">
               {navLinks.map((link) => {
-                const isActive = pathname === link.href
+                const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
                 return (
                   <Link
                     key={link.label}
@@ -73,7 +73,7 @@ export function Navbar() {
                     className={cn(
                       "text-xs font-semibold transition-colors duration-200 uppercase tracking-wider",
                       isActive
-                        ? "text-[#F0A080] font-bold"
+                        ? "text-[#F0A080] font-bold border-b-2 border-[#F0A080] pb-1"
                         : "text-[#123B43] hover:text-[#F0A080]"
                     )}
                   >
@@ -114,21 +114,48 @@ export function Navbar() {
 
       {/* Mobile Drawer Navigation */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 bg-[#123B43] text-white flex flex-col pt-24 px-6 pb-8 overflow-y-auto animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-40 bg-[#123B43] text-white flex flex-col pt-6 px-6 pb-8 overflow-y-auto animate-in fade-in duration-200">
+          {/* Drawer Header with Logo */}
+          <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <Link href="/" onClick={() => setIsOpen(false)}>
+              <Image
+                src="/Shomoukh-01.png"
+                alt="Shomoukh Nursery School Logo"
+                width={160}
+                height={50}
+                className="h-10 w-auto object-contain bg-white/90 p-1.5 rounded-md"
+              />
+            </Link>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-2 text-white/80 hover:text-white rounded-md"
+              aria-label="Close menu"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+
           <div className="flex flex-col space-y-4">
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0A080] border-b border-white/10 pb-2">
               NAVIGATION
             </div>
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-lg font-heading font-medium tracking-tight hover:text-[#F0A080] transition-colors py-1"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href))
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "text-lg font-heading font-medium tracking-tight transition-colors py-1 flex items-center justify-between",
+                    isActive ? "text-[#F0A080] font-bold" : "hover:text-[#F0A080]"
+                  )}
+                >
+                  <span>{link.label}</span>
+                  {isActive && <span className="w-2 h-2 rounded-full bg-[#F0A080]" />}
+                </Link>
+              )
+            })}
           </div>
 
           <div className="mt-auto pt-8 border-t border-white/10 space-y-3">

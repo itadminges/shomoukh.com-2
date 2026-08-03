@@ -16,9 +16,6 @@ export function AdmissionsCTASection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left 7 Columns */}
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                ADMISSIONS
-              </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
                 Give Your Child a Strong Start
               </h2>
@@ -62,7 +59,7 @@ export function AdmissionsCTASection() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-[#F0A080] shrink-0" />
-                  <span>Sunday – Thursday: 07:30 AM – 03:30 PM</span>
+                  <span>Sunday – Thursday: 07:00 AM – 04:00 PM</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#F0A080] shrink-0 mt-0.5" />

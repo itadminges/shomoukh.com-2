@@ -37,9 +37,6 @@ export function TeamPreviewSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              OUR EDUCATORS
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
               Experienced Educators. Caring Relationships.
             </h2>
@@ -73,18 +70,18 @@ export function TeamPreviewSection() {
                   className="object-cover object-top"
                 />
               </div>
-              <div className="p-6 space-y-2 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-6 space-y-2 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-[#123B43] font-heading">
+                  <h3 className="text-base sm:text-lg font-bold text-[#123B43] font-heading leading-tight">
                     {member.name}
                   </h3>
-                  <span className="text-xs font-bold text-[#F0A080] block pt-0.5">
+                  <span className="text-xs font-bold text-[#F0A080] block pt-1 leading-snug">
                     {member.role}
                   </span>
                 </div>
-                <div className="pt-2 border-t border-[#E2E6E7] flex items-start gap-2 text-[11px] text-[#385E65]">
+                <div className="pt-3 border-t border-[#E2E6E7] flex items-start gap-2 text-[11px] text-[#385E65] leading-normal">
                   <GraduationCap className="w-4 h-4 text-[#123B43] shrink-0 mt-0.5" />
-                  <span>{member.qualification}</span>
+                  <span className="line-clamp-2">{member.qualification}</span>
                 </div>
               </div>
             </div>

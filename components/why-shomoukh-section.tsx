@@ -34,9 +34,6 @@ export function WhyShomoukhSection() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
         {/* Header */}
         <div className="max-w-2xl space-y-3">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-            KEY FEATURES
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
             Why Families Choose Shomoukh
           </h2>

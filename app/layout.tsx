@@ -21,11 +21,17 @@ export const metadata: Metadata = {
   description: 'A nurturing early-years environment where children develop confidence, curiosity, creativity and the skills to thrive. Reggio Emilia inspired education for ages 6 to 48 months in Muscat, Oman.',
   icons: {
     icon: [
+      { url: '/Shomoukh-01.png', type: 'image/png' },
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
       { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: '/Shomoukh-01.png',
+  },
+  openGraph: {
+    title: 'Shomoukh Early Childhood Education',
+    description: 'Reggio Emilia inspired early-years education in Muscat, Oman.',
+    images: [{ url: '/Shomoukh-01.png', alt: 'Shomoukh Nursery Logo' }],
   },
 }
 

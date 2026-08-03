@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { CheckCircle2 } from "lucide-react"
@@ -37,9 +38,18 @@ export function BookATourModal({ isOpen, onClose }: BookATourModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-xl bg-white border-[#E2E6E7] p-6 md:p-8 rounded-xl text-[#123B43] max-h-[90vh] overflow-y-auto">
-        <DialogHeader className="space-y-2">
-          <div className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080]">
-            BOOK A VISIT
+        <DialogHeader className="space-y-3">
+          <div className="flex items-center justify-between">
+            <Image
+              src="/Shomoukh-01.png"
+              alt="Shomoukh Nursery School Logo"
+              width={160}
+              height={50}
+              className="h-10 w-auto object-contain"
+            />
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080]">
+              BOOK A VISIT
+            </span>
           </div>
           <DialogTitle className="text-2xl md:text-3xl font-bold font-heading text-[#123B43]">
             Our Shomoukh Team is Eager to Welcome You

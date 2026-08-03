@@ -226,13 +226,6 @@ export default function ApplyOnlinePage() {
         <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
-          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#F0A080]" />
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
-              OFFICIAL ENROLLMENT PORTAL
-            </span>
-          </div>
-
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
             Student Registration Form
           </h1>

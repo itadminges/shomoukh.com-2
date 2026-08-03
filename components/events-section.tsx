@@ -3,38 +3,44 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, Calendar, MapPin } from "lucide-react"
 
 export function EventsSection() {
+  const currentYear = new Date().getFullYear().toString()
+
   const events = [
     {
       date: "OCT 12",
-      year: "2026",
+      year: currentYear,
       title: "Family Engagement & Heritage Day",
       category: "COMMUNITY EVENT",
       description: "An interactive morning celebrating Omani cultural heritage, collaborative art projects, and family outdoor activities.",
-      location: "Main Campus Garden"
+      location: "Main Campus Garden",
+      href: "/gallery"
     },
     {
       date: "NOV 04",
-      year: "2026",
+      year: currentYear,
       title: "Annual Creative Arts & Atelier Exhibition",
       category: "EXHIBITION",
       description: "Showcasing student artwork, sculpture, and sensory explorations created throughout the autumn term.",
-      location: "Art Atelier & Gallery"
+      location: "Art Atelier & Gallery",
+      href: "/enrichment"
     },
     {
       date: "NOV 18",
-      year: "2026",
+      year: currentYear,
       title: "Outdoor Discovery & Eco-Garden Day",
       category: "OUTDOOR LEARNING",
       description: "Hands-on planting, sensory garden exploration, and nature play workshops for all early years programs.",
-      location: "Eco-Play Park"
+      location: "Eco-Play Park",
+      href: "/about"
     },
     {
       date: "DEC 02",
-      year: "2026",
+      year: currentYear,
       title: "Parent Workshop: Early Literacy at Home",
       category: "PARENT RESOURCE",
       description: "Guidance from our lead educators on supporting language development and storytelling in early childhood.",
-      location: "Parent Resource Center"
+      location: "Parent Resource Center",
+      href: "/parents"
     }
   ]
 
@@ -44,9 +50,6 @@ export function EventsSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              NURSERY LIFE
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
               Learning Beyond the Classroom
             </h2>
@@ -68,9 +71,10 @@ export function EventsSection() {
         {/* Structured Editorial Event List */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {events.map((event, idx) => (
-            <div
+            <Link
               key={idx}
-              className="bg-white border border-[#E2E6E7] p-6 rounded-md shadow-sm hover:border-[#F0A080] transition-colors flex items-start gap-6"
+              href={event.href}
+              className="bg-white border border-[#E2E6E7] p-6 rounded-md shadow-sm hover:border-[#F0A080] hover:shadow-md transition-all flex items-start gap-6 group"
             >
               {/* Date Box */}
               <div className="bg-[#FBE8DF] text-[#123B43] p-3.5 rounded-md text-center shrink-0 min-w-[76px] border border-[#F0A080]/30">
@@ -87,18 +91,23 @@ export function EventsSection() {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#F0A080]">
                   {event.category}
                 </span>
-                <h3 className="text-lg font-bold text-[#123B43] font-heading leading-snug">
+                <h3 className="text-lg font-bold text-[#123B43] font-heading leading-snug group-hover:text-[#F0A080] transition-colors">
                   {event.title}
                 </h3>
                 <p className="text-xs text-[#385E65] leading-relaxed">
                   {event.description}
                 </p>
-                <div className="flex items-center gap-1.5 text-[11px] text-[#385E65] pt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#F0A080]" />
-                  <span>{event.location}</span>
+                <div className="flex items-center justify-between text-[11px] text-[#385E65] pt-1">
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#F0A080]" />
+                    <span>{event.location}</span>
+                  </div>
+                  <span className="text-xs font-bold text-[#F0A080] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Learn More <ArrowRight className="w-3 h-3" />
+                  </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

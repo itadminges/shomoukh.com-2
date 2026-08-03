@@ -33,11 +33,6 @@ export default function ParentsPage() {
       {/* Hero */}
       <section className="bg-gradient-to-b from-[#FBE8DF]/40 via-white to-white text-[#123B43] py-16 sm:py-20 lg:py-24 pt-28 sm:pt-32 border-b border-[#E2E6E7] relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-4">
-          <div className="inline-block bg-[#FBE8DF] border border-[#F0A080]/30 px-3.5 py-1.5 rounded-sm">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              PARENT RESOURCES
-            </span>
-          </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-3xl leading-[1.15] text-[#123B43]">
             Shomoukh Parents Portal
           </h1>
@@ -51,9 +46,6 @@ export default function ParentsPage() {
       <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              MULTI-PLATFORM ACCESS
-            </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
               Choose Your Platform
             </h2>
@@ -136,9 +128,6 @@ export default function ParentsPage() {
       <section className="py-20 bg-[#F5F6F6] border-b border-[#E2E6E7]">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              PORTAL CAPABILITIES
-            </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
               What You Can Do on the Parent Portal
             </h2>

@@ -10,7 +10,7 @@ export function AcademicPrograms() {
       age: "3–11 Months",
       image: "/images/program_infants.png",
       description: "A serene, loving environment focusing on sensory exploration, motor development, secure attachment, and individualized care routines.",
-      href: "/programs#infants"
+      href: "/programs/infants"
     },
     {
       id: "toddlers",
@@ -18,7 +18,7 @@ export function AcademicPrograms() {
       age: "12–35 Months",
       image: "/images/program_toddlers.png",
       description: "Active discovery spaces encouraging language development, social interactions, fine motor skills, and independent exploration.",
-      href: "/programs#toddlers"
+      href: "/programs/toddlers"
     },
     {
       id: "preschool",
@@ -26,7 +26,7 @@ export function AcademicPrograms() {
       age: "36–48 Months",
       image: "/images/program_preschool.png",
       description: "Project-based inquiry, early literacy, foundational math concepts, artistic expression, and collaborative social confidence.",
-      href: "/programs#preschool"
+      href: "/programs/preschoolers"
     },
     {
       id: "flexcare",
@@ -34,7 +34,7 @@ export function AcademicPrograms() {
       age: "6–48 Months",
       image: "/images/program_flexcare.png",
       description: "Flexible morning and afternoon care options tailored to modern family schedules while maintaining high academic and developmental standards.",
-      href: "/programs#flexcare"
+      href: "/programs/flexcare"
     }
   ]
 
@@ -43,9 +43,6 @@ export function AcademicPrograms() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
         {/* Section Header */}
         <div className="max-w-2xl space-y-3">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-            LEARNING JOURNEY
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
             Programs Designed for Every Stage of Early Development
           </h2>

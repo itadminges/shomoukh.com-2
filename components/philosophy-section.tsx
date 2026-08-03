@@ -67,17 +67,6 @@ export function PhilosophySection() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-14 lg:mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-3.5 py-1.5 rounded-full shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#F0A080]" />
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
-              OUR PHILOSOPHY
-            </span>
-            <span className="text-[#F0A080] font-bold">•</span>
-            <span className="text-[11px] font-semibold text-[#385E65] tracking-wide">
-              Reggio Emilia Inspired
-            </span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
             Learning Through Curiosity, Connection and Discovery
           </h2>

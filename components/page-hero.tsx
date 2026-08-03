@@ -52,13 +52,22 @@ export function PageHero({ title, subtitle, backgroundImage = "/hero-bg.png", qu
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="max-w-4xl mx-auto"
         >
-          {/* Trust Indicator */}
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="h-[1px] w-6 bg-gold/50" />
-            <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px]">
-              Al Shomoukh International School
-            </span>
-            <div className="h-[1px] w-6 bg-gold/50" />
+          {/* Trust Indicator & Header Logo */}
+          <div className="flex flex-col items-center justify-center gap-3 mb-4">
+            <Image
+              src="/Shomoukh-01.png"
+              alt="Shomoukh Nursery Logo"
+              width={180}
+              height={55}
+              className="h-10 md:h-12 w-auto object-contain bg-white/95 px-4 py-1.5 rounded-lg shadow-md"
+            />
+            <div className="flex items-center gap-3">
+              <div className="h-[1px] w-6 bg-gold/50" />
+              <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px]">
+                Al Shomoukh International School
+              </span>
+              <div className="h-[1px] w-6 bg-gold/50" />
+            </div>
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6 tracking-tight uppercase font-bold text-balance">

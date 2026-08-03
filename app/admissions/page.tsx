@@ -64,13 +64,6 @@ export default function AdmissionsPage() {
         <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
-          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#F0A080]" />
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
-              ADMISSIONS & REGISTRATION
-            </span>
-          </div>
-
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
             Begin Your Child's Journey at Shomoukh
           </h1>
@@ -104,9 +97,6 @@ export default function AdmissionsPage() {
       <section className="py-20 lg:py-24 border-b border-[#E2E6E7] bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="bg-gradient-to-r from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 p-8 lg:p-12 rounded-3xl border border-[#F0A080]/30 shadow-lg space-y-4">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              WELCOME FAMILIES
-            </span>
             <h2 className="text-3xl font-bold font-heading text-[#123B43]">
               Join Our Diverse & Nurturing Community
             </h2>
@@ -121,9 +111,6 @@ export default function AdmissionsPage() {
       <section className="py-20 lg:py-28 bg-[#F5F6F6] border-b border-[#E2E6E7]">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              SIMPLE ENROLLMENT PROCESS
-            </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
               Three Easy Steps to Join
             </h2>
@@ -174,12 +161,6 @@ export default function AdmissionsPage() {
       <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 bg-[#FBE8DF] px-3 py-1 rounded-full">
-              <ClipboardList className="w-3.5 h-3.5 text-[#F0A080]" />
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
-                CHECKLIST
-              </span>
-            </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
               Required Enrollment Documents
             </h2>

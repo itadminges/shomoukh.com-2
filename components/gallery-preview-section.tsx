@@ -18,9 +18,6 @@ export function GalleryPreviewSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              GALLERY PREVIEW
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
               Life at Shomoukh
             </h2>
@@ -30,7 +27,7 @@ export function GalleryPreviewSection() {
           </div>
 
           <div>
-            <Link href="/programs#facilities">
+            <Link href="/gallery">
               <Button className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-6 py-3 rounded-md transition-all shadow-sm flex items-center gap-2">
                 Explore Our Campus
                 <ArrowRight className="w-4 h-4" />

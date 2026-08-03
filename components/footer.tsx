@@ -63,11 +63,11 @@ export function Footer() {
               Programs
             </h4>
             <ul className="space-y-2.5 text-xs text-[#385E65]">
-              <li><Link href="/programs#infants" className="hover:text-[#F0A080] transition-colors">Infants (3–11 Months)</Link></li>
-              <li><Link href="/programs#toddlers" className="hover:text-[#F0A080] transition-colors">Toddlers (12–35 Months)</Link></li>
-              <li><Link href="/programs#preschool" className="hover:text-[#F0A080] transition-colors">Preschoolers (36–48 Months)</Link></li>
-              <li><Link href="/programs#flexcare" className="hover:text-[#F0A080] transition-colors">Flex-Care (6–48 Months)</Link></li>
-              <li><Link href="/programs#facilities" className="hover:text-[#F0A080] transition-colors">Our Spaces & Ateliers</Link></li>
+              <li><Link href="/programs/infants" className="hover:text-[#F0A080] transition-colors">Infants (3–11 Months)</Link></li>
+              <li><Link href="/programs/toddlers" className="hover:text-[#F0A080] transition-colors">Toddlers (12–35 Months)</Link></li>
+              <li><Link href="/programs/preschoolers" className="hover:text-[#F0A080] transition-colors">Preschoolers (36–48 Months)</Link></li>
+              <li><Link href="/programs/flexcare" className="hover:text-[#F0A080] transition-colors">Flex-Care (6–48 Months)</Link></li>
+              <li><Link href="/gallery" className="hover:text-[#F0A080] transition-colors">Our Spaces & Ateliers</Link></li>
             </ul>
           </div>
 

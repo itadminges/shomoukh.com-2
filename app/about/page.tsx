@@ -58,13 +58,6 @@ export default function AboutPage() {
         <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
-          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#F0A080]" />
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
-              ABOUT SHOMOUKH NURSERY
-            </span>
-          </div>
-
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
             Welcome to Shomoukh Nursery Schools
           </h1>
@@ -90,7 +83,7 @@ export default function AboutPage() {
       </section>
 
       {/* 02. Main Welcome & Reggio Emilia Intro */}
-      <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
+      <section id="philosophy" className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white scroll-mt-24">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 relative aspect-[4/3] rounded-2xl overflow-hidden border-4 border-white shadow-2xl bg-white group">
@@ -112,13 +105,6 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-3 py-1 rounded-full">
-                <Compass className="w-3.5 h-3.5 text-[#F0A080]" />
-                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
-                  OUR PHILOSOPHY & ETHOS
-                </span>
-              </div>
-
               <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43] leading-snug">
                 Inspired by the Reggio Emilia Approach
               </h2>
@@ -139,7 +125,7 @@ export default function AboutPage() {
       </section>
 
       {/* 03. Mission & Vision Cards */}
-      <section className="py-20 border-b border-[#E2E6E7] bg-gradient-to-b from-white to-[#FDF7F2]/60">
+      <section id="mission" className="py-20 border-b border-[#E2E6E7] bg-gradient-to-b from-white to-[#FDF7F2]/60 scroll-mt-24">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Mission Card */}
@@ -149,9 +135,6 @@ export default function AboutPage() {
                 <div className="w-12 h-12 rounded-xl bg-[#123B43] text-[#F0A080] flex items-center justify-center shadow-md">
                   <Target className="w-6 h-6" />
                 </div>
-                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                  OUR MISSION
-                </span>
                 <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                   Lifelong Learning & Creativity
                 </h3>
@@ -168,9 +151,6 @@ export default function AboutPage() {
                 <div className="w-12 h-12 rounded-xl bg-[#123B43] text-[#F0A080] flex items-center justify-center shadow-md">
                   <Eye className="w-6 h-6" />
                 </div>
-                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                  OUR VISION
-                </span>
                 <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                   A Happy & Nurturing Environment
                 </h3>
@@ -184,12 +164,9 @@ export default function AboutPage() {
       </section>
 
       {/* 04. Core Principles Grid */}
-      <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
+      <section id="principles" className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white scroll-mt-24">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              CORE PRINCIPLES
-            </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
               The Four Foundations of Shomoukh
             </h2>

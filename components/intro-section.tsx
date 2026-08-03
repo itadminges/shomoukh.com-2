@@ -49,9 +49,6 @@ export function IntroSection() {
           {/* 55% Content Column */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3">
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                WHO WE ARE
-              </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
                 A Strong Beginning for Every Child
               </h2>

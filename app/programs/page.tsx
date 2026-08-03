@@ -117,13 +117,6 @@ export default function ProgramsPage() {
         <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
-          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#F0A080]" />
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
-              PROGRAMS & CURRICULUM
-            </span>
-          </div>
-
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
             Our Promise to Families
           </h1>
@@ -153,9 +146,6 @@ export default function ProgramsPage() {
       <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              THE SHOMOUKH DIFFERENCE
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight">
               12 Months of Learning & Enrichment
             </h2>
@@ -203,9 +193,6 @@ export default function ProgramsPage() {
               <div className="w-10 h-10 rounded-lg bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
                 <BookOpen className="w-5 h-5 text-[#F0A080]" />
               </div>
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                CURRICULUM
-              </span>
               <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                 EYFS & Reggio Integration
               </h3>
@@ -219,9 +206,6 @@ export default function ProgramsPage() {
               <div className="w-10 h-10 rounded-lg bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
                 <Users className="w-5 h-5 text-[#F0A080]" />
               </div>
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                PEDAGOGY
-              </span>
               <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                 The Teacher as Researcher
               </h3>
@@ -235,9 +219,6 @@ export default function ProgramsPage() {
               <div className="w-10 h-10 rounded-lg bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
                 <Sun className="w-5 h-5 text-[#F0A080]" />
               </div>
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                SPACES
-              </span>
               <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                 "The Third Teacher"
               </h3>
@@ -253,9 +234,6 @@ export default function ProgramsPage() {
       <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              AGES & ENROLLMENT
-            </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
               Age-Tailored Programs (6 Months – 4 Years)
             </h2>
@@ -302,6 +280,16 @@ export default function ProgramsPage() {
                     </span>
                     <span className="text-[#123B43] font-semibold">{group.hours}</span>
                   </div>
+
+                  <div className="pt-3">
+                    <Link
+                      href={`/programs/${group.id}`}
+                      className="text-xs uppercase tracking-wider font-bold text-[#F0A080] hover:text-[#E08E6E] flex items-center gap-1.5 transition-colors"
+                    >
+                      Explore Details
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -313,9 +301,6 @@ export default function ProgramsPage() {
       <section className="py-20 bg-[#F5F6F6] border-b border-[#E2E6E7]">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-              OUR SPACES
-            </span>
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
               Atelier & Campus Facilities
             </h2>
