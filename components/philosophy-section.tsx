@@ -16,6 +16,8 @@ import {
   BookOpen
 } from "lucide-react"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
+
 export function PhilosophySection() {
   const [activePillar, setActivePillar] = useState(0)
 
@@ -28,45 +30,47 @@ export function PhilosophySection() {
       subtitle: "Curious, competent & full of potential",
       description:
         "We view children as naturally curious, competent, and full of potential. Our curriculum encourages them to explore, question, experiment, and express ideas through multi-sensory experiences.",
-      tags: ["Multi-Sensory", "Curiosity-Led", "Self-Directed"],
-      image: "/images/program_preschool.png",
-      imageCaption: "Hands-on discovery & multi-sensory learning studio"
+      tags: ["#UniquePotential", "#CuriosityFirst", "#MultiSensory"],
+      image: "/images/preschool.png",
+      imageAlt: "Children engaging in Reggio Emilia inquiry learning"
     },
     {
       id: "environment-educator",
       number: "02",
       icon: Palette,
-      title: "Environment as an Educator",
-      subtitle: "Thoughtfully crafted ateliers & natural light",
+      title: "The Environment as the 3rd Educator",
+      subtitle: "Open ateliers, natural light & organic materials",
       description:
-        "Our learning spaces are intentionally crafted with natural light, organic materials, and open-ended atelier areas that invite inquiry, independence, and creative collaboration.",
-      tags: ["Natural Light", "Organic Materials", "Atelier Areas"],
-      image: "/images/env_outdoor.png",
-      imageCaption: "Natural light, open-ended atelier & exploration spaces"
+        "Our classrooms and ateliers are light-filled, open-ended environments curated with natural materials. Every corner invites research, artistic expression, and independent discovery.",
+      tags: ["#NaturalLight", "#OpenAteliers", "#ReggioSpace"],
+      image: "/images/about_nursery.png",
+      imageAlt: "Natural light atelier classroom design"
     },
     {
       id: "learning-relationships",
       number: "03",
       icon: HeartHandshake,
       title: "Learning Through Relationships",
-      subtitle: "Active partnership between child, teacher & family",
+      subtitle: "Collaborative growth with peers, educators & parents",
       description:
-        "Deep learning happens in connection. Educators, children, and families work in active partnership, respecting each child's voice and constructing knowledge together.",
-      tags: ["Family Partnership", "Co-Construction", "Child Voice"],
-      image: "/images/about_nursery.png",
-      imageCaption: "Collaborative learning & child-family partnerships"
+        "Deep learning thrives through connection. Children collaborate in small project groups, guided by attentive educators and supported by an active parent community.",
+      tags: ["#ParentPartnership", "#SmallGroups", "#CommunityEthos"],
+      image: "/images/nursery_activities.png",
+      imageAlt: "Children collaborating in small group activities"
     }
   ]
 
+  const currentPillar = pillars[activePillar]
+
   return (
-    <section className="py-20 lg:py-32 bg-gradient-to-b from-[#FFFDF9] via-[#FDF7F2] to-[#FBE8DF]/40 font-sans border-b border-[#E2E6E7] relative overflow-hidden">
-      {/* Soft Decorative Ambient Background Elements */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#F0A080]/10 rounded-full blur-3xl pointer-events-none" />
+    <section className="py-20 lg:py-28 bg-gradient-to-b from-[#FFFDF9] via-[#FDF5F0]/60 to-[#FFFDF9] font-sans border-b border-[#E2E6E7] relative overflow-hidden">
+      {/* Background Decorator */}
+      <div className="absolute top-20 right-10 w-96 h-96 bg-[#FBE8DF]/50 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-14 lg:mb-16 space-y-4">
+        <ScrollReveal direction="up" className="max-w-3xl mb-14 lg:mb-16 space-y-4">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
             Learning Through Curiosity, Connection and Discovery
           </h2>
@@ -84,7 +88,7 @@ export function PhilosophySection() {
               </p>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Content & Interactive Gallery Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

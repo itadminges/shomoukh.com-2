@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from "@/components/scroll-reveal"
 
 export function GalleryPreviewSection() {
   const images = [
@@ -16,7 +17,7 @@ export function GalleryPreviewSection() {
     <section className="py-20 lg:py-28 bg-[#FBE8DF] font-sans border-b border-[#E2E6E7]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
               Life at Shomoukh
@@ -34,12 +35,12 @@ export function GalleryPreviewSection() {
               </Button>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Editorial Masonry/Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[220px]">
+        <ScrollStagger className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[220px]">
           {images.map((item, idx) => (
-            <div
+            <ScrollStaggerItem
               key={idx}
               className={`relative rounded-md overflow-hidden border border-[#E2E6E7] shadow-sm group ${item.span}`}
             >
@@ -55,9 +56,9 @@ export function GalleryPreviewSection() {
                   {item.title}
                 </span>
               </div>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </div>
     </section>
   )

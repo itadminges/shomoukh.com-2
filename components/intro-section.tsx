@@ -1,7 +1,8 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from "@/components/scroll-reveal"
 
 export function IntroSection() {
   const strengths = [
@@ -28,7 +29,7 @@ export function IntroSection() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* 45% Image Column */}
-          <div className="lg:col-span-5 relative">
+          <ScrollReveal direction="right" className="lg:col-span-5 relative">
             <div className="relative aspect-[4/5] rounded-lg overflow-hidden shadow-lg border border-[#E2E6E7]">
               <Image
                 src="/images/about_nursery.png"
@@ -44,10 +45,10 @@ export function IntroSection() {
                 Reggio Emilia Inspired Excellence
               </span>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* 55% Content Column */}
-          <div className="lg:col-span-7 space-y-8">
+          <ScrollReveal direction="left" className="lg:col-span-7 space-y-8">
             <div className="space-y-3">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
                 A Strong Beginning for Every Child
@@ -59,18 +60,18 @@ export function IntroSection() {
             </p>
 
             {/* 4 Strengths Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+            <ScrollStagger className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
               {strengths.map((item, idx) => (
-                <div key={idx} className="space-y-1.5 border-l-2 border-[#F0A080] pl-4">
+                <ScrollStaggerItem key={idx} className="space-y-1.5 border-l-2 border-[#F0A080] pl-4">
                   <h3 className="text-base font-bold text-[#123B43] font-heading flex items-center gap-2">
                     {item.title}
                   </h3>
                   <p className="text-xs text-[#385E65] leading-relaxed">
                     {item.description}
                   </p>
-                </div>
+                </ScrollStaggerItem>
               ))}
-            </div>
+            </ScrollStagger>
 
             <div className="pt-4">
               <Link href="/about">
@@ -80,7 +81,7 @@ export function IntroSection() {
                 </Button>
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

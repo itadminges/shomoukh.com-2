@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, GraduationCap } from "lucide-react"
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from "@/components/scroll-reveal"
 
 export function TeamPreviewSection() {
   const team = [
@@ -35,7 +36,7 @@ export function TeamPreviewSection() {
     <section className="py-20 lg:py-28 bg-[#FFFFFF] font-sans border-b border-[#E2E6E7]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
               Experienced Educators. Caring Relationships.
@@ -53,40 +54,39 @@ export function TeamPreviewSection() {
               </Button>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* 4 Professional Staff Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <ScrollStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {team.map((member, idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-[#E2E6E7] rounded-md overflow-hidden shadow-sm hover:border-[#F0A080] transition-colors flex flex-col"
-            >
-              <div className="relative aspect-[4/5] bg-[#F5F6F6]">
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="p-5 sm:p-6 space-y-2 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#123B43] font-heading leading-tight">
-                    {member.name}
-                  </h3>
-                  <span className="text-xs font-bold text-[#F0A080] block pt-1 leading-snug">
-                    {member.role}
-                  </span>
+            <ScrollStaggerItem key={idx}>
+              <div className="bg-white border border-[#E2E6E7] rounded-md overflow-hidden shadow-sm hover:border-[#F0A080] transition-colors flex flex-col h-full">
+                <div className="relative aspect-[4/5] bg-[#F5F6F6]">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover object-top"
+                  />
                 </div>
-                <div className="pt-3 border-t border-[#E2E6E7] flex items-start gap-2 text-[11px] text-[#385E65] leading-normal">
-                  <GraduationCap className="w-4 h-4 text-[#123B43] shrink-0 mt-0.5" />
-                  <span className="line-clamp-2">{member.qualification}</span>
+                <div className="p-5 sm:p-6 space-y-2 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-[#123B43] font-heading leading-tight">
+                      {member.name}
+                    </h3>
+                    <span className="text-xs font-bold text-[#F0A080] block pt-1 leading-snug">
+                      {member.role}
+                    </span>
+                  </div>
+                  <div className="pt-3 border-t border-[#E2E6E7] flex items-start gap-2 text-[11px] text-[#385E65] leading-normal">
+                    <GraduationCap className="w-4 h-4 text-[#123B43] shrink-0 mt-0.5" />
+                    <span className="line-clamp-2">{member.qualification}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </div>
     </section>
   )

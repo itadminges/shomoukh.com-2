@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Calendar, MapPin } from "lucide-react"
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from "@/components/scroll-reveal"
 
 export function EventsSection() {
   const currentYear = new Date().getFullYear().toString()
@@ -34,13 +35,29 @@ export function EventsSection() {
       href: "/about"
     },
     {
-      date: "DEC 02",
+      category: "CULTURAL CELEBRATION",
+      title: "Oman National Day Festival",
+      location: "Shomoukh Nursery Gardens",
+      description: "A celebration of Omani heritage, culture, traditional music, and student art installations honoring the Sultanate.",
+      href: "/gallery"
+    },
+    {
+      date: "DEC 05",
       year: currentYear,
-      title: "Parent Workshop: Early Literacy at Home",
-      category: "PARENT RESOURCE",
-      description: "Guidance from our lead educators on supporting language development and storytelling in early childhood.",
-      location: "Parent Resource Center",
+      category: "PEDAGOGY WORKSHOP",
+      title: "The 100 Languages of Children Workshop",
+      location: "Parent Resource Hub",
+      description: "Interactive session for parents on how to support multi-sensory exploration and child-led inquiry at home.",
       href: "/parents"
+    },
+    {
+      date: "JAN 20",
+      year: currentYear,
+      category: "EXHIBITION",
+      title: "Annual Children's Project Exhibition",
+      location: "Main Exhibition Atelier",
+      description: "Showcasing term-long student research projects, sculptures, and collaborative storytelling documentation.",
+      href: "/gallery"
     }
   ]
 
@@ -48,7 +65,7 @@ export function EventsSection() {
     <section className="py-20 lg:py-28 bg-[#F5F6F6] font-sans border-b border-[#E2E6E7]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
               Learning Beyond the Classroom
@@ -66,50 +83,51 @@ export function EventsSection() {
               </Button>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Structured Editorial Event List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {events.map((event, idx) => (
-            <Link
-              key={idx}
-              href={event.href}
-              className="bg-white border border-[#E2E6E7] p-6 rounded-md shadow-sm hover:border-[#F0A080] hover:shadow-md transition-all flex items-start gap-6 group"
-            >
-              {/* Date Box */}
-              <div className="bg-[#FBE8DF] text-[#123B43] p-3.5 rounded-md text-center shrink-0 min-w-[76px] border border-[#F0A080]/30">
-                <span className="text-xs font-bold font-heading uppercase block text-[#F0A080]">
-                  {event.date}
-                </span>
-                <span className="text-[10px] font-bold text-[#123B43] block pt-0.5">
-                  {event.year}
-                </span>
-              </div>
-
-              {/* Event Info */}
-              <div className="space-y-2 flex-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#F0A080]">
-                  {event.category}
-                </span>
-                <h3 className="text-lg font-bold text-[#123B43] font-heading leading-snug group-hover:text-[#F0A080] transition-colors">
-                  {event.title}
-                </h3>
-                <p className="text-xs text-[#385E65] leading-relaxed">
-                  {event.description}
-                </p>
-                <div className="flex items-center justify-between text-[11px] text-[#385E65] pt-1">
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#F0A080]" />
-                    <span>{event.location}</span>
-                  </div>
-                  <span className="text-xs font-bold text-[#F0A080] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    Learn More <ArrowRight className="w-3 h-3" />
+            <ScrollStaggerItem key={idx}>
+              <Link
+                href={event.href}
+                className="bg-white border border-[#E2E6E7] p-6 rounded-md shadow-sm hover:border-[#F0A080] hover:shadow-md transition-all flex items-start gap-6 group h-full"
+              >
+                {/* Date Box */}
+                <div className="bg-[#FBE8DF] text-[#123B43] p-3.5 rounded-md text-center shrink-0 min-w-[76px] border border-[#F0A080]/30">
+                  <span className="text-xs font-bold font-heading uppercase block text-[#F0A080]">
+                    {event.date}
+                  </span>
+                  <span className="text-[10px] font-bold text-[#123B43] block pt-0.5">
+                    {event.year}
                   </span>
                 </div>
-              </div>
-            </Link>
+
+                {/* Event Info */}
+                <div className="space-y-2 flex-1">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#F0A080]">
+                    {event.category}
+                  </span>
+                  <h3 className="text-lg font-bold text-[#123B43] font-heading leading-snug group-hover:text-[#F0A080] transition-colors">
+                    {event.title}
+                  </h3>
+                  <p className="text-xs text-[#385E65] leading-relaxed">
+                    {event.description}
+                  </p>
+                  <div className="flex items-center justify-between text-[11px] text-[#385E65] pt-1">
+                    <div className="flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#F0A080]" />
+                      <span>{event.location}</span>
+                    </div>
+                    <span className="text-xs font-bold text-[#F0A080] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      Learn More <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </div>
     </section>
   )

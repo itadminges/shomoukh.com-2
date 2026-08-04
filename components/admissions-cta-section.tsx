@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Calendar, Phone, Mail, Clock, MapPin } from "lucide-react"
 import { BookATourModal } from "@/components/book-a-tour-modal"
+import { ScrollReveal } from "@/components/scroll-reveal"
 
 export function AdmissionsCTASection() {
   const [tourModalOpen, setTourModalOpen] = useState(false)
@@ -15,7 +16,7 @@ export function AdmissionsCTASection() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left 7 Columns */}
-            <div className="lg:col-span-7 space-y-6">
+            <ScrollReveal direction="left" className="lg:col-span-7 space-y-6">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
                 Give Your Child a Strong Start
               </h2>
@@ -41,10 +42,10 @@ export function AdmissionsCTASection() {
                   </Button>
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right 5 Columns: Admissions Contact Card */}
-            <div className="lg:col-span-5 bg-white border border-[#E2E6E7] p-8 rounded-lg shadow-sm space-y-6">
+            <ScrollReveal direction="right" className="lg:col-span-5 bg-white border border-[#E2E6E7] p-8 rounded-lg shadow-sm space-y-6">
               <h3 className="text-xl font-bold text-[#123B43] font-heading border-b border-[#E2E6E7] pb-4">
                 Admissions Contact Office
               </h3>
@@ -66,7 +67,7 @@ export function AdmissionsCTASection() {
                   <span>Al Mouj Campus & Al Qurm Campus, Muscat</span>
                 </li>
               </ul>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

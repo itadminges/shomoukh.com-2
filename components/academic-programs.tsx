@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from "@/components/scroll-reveal"
 
 export function AcademicPrograms() {
   const programs = [
@@ -42,59 +43,58 @@ export function AcademicPrograms() {
     <section id="programs" className="py-20 lg:py-28 bg-[#FFFFFF] font-sans border-b border-[#E2E6E7]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
         {/* Section Header */}
-        <div className="max-w-2xl space-y-3">
+        <ScrollReveal direction="up" className="max-w-2xl space-y-3">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
             Programs Designed for Every Stage of Early Development
           </h2>
           <p className="text-base text-[#385E65] leading-relaxed">
             Our curriculum adapts carefully to each developmental milestone, balancing emotional well-being, physical movement, and cognitive growth.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 4 Equal Editorial Program Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <ScrollStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {programs.map((program) => (
-            <div
-              key={program.id}
-              className="group bg-white border border-[#E2E6E7] rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col"
-            >
-              {/* Dominant Image Container */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F6F6]">
-                <Image
-                  src={program.image}
-                  alt={program.title}
-                  fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute top-3 right-3 bg-[#123B43] text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-sm">
-                  {program.age}
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold text-[#123B43] font-heading group-hover:text-[#F0A080] transition-colors">
-                    {program.title}
-                  </h3>
-                  <p className="text-xs text-[#385E65] leading-relaxed">
-                    {program.description}
-                  </p>
+            <ScrollStaggerItem key={program.id}>
+              <div className="group bg-white border border-[#E2E6E7] rounded-md overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
+                {/* Dominant Image Container */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F6F6]">
+                  <Image
+                    src={program.image}
+                    alt={program.title}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 right-3 bg-[#123B43] text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-sm">
+                    {program.age}
+                  </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#E2E6E7]">
-                  <Link
-                    href={program.href}
-                    className="text-xs uppercase tracking-wider font-bold text-[#F0A080] hover:text-[#E08E6E] flex items-center gap-1.5 transition-colors"
-                  >
-                    Explore Program
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                {/* Card Body */}
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-bold text-[#123B43] font-heading group-hover:text-[#F0A080] transition-colors">
+                      {program.title}
+                    </h3>
+                    <p className="text-xs text-[#385E65] leading-relaxed">
+                      {program.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-[#E2E6E7]">
+                    <Link
+                      href={program.href}
+                      className="text-xs uppercase tracking-wider font-bold text-[#F0A080] hover:text-[#E08E6E] flex items-center gap-1.5 transition-colors"
+                    >
+                      Explore Program
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </div>
     </section>
   )

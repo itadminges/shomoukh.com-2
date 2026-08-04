@@ -1,7 +1,8 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Eye } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { ScrollReveal, ScrollStagger, ScrollStaggerItem } from "@/components/scroll-reveal"
 
 export function EnvironmentSection() {
   const spaces = [
@@ -31,7 +32,7 @@ export function EnvironmentSection() {
     <section className="py-20 lg:py-28 bg-[#F5F6F6] font-sans border-b border-[#E2E6E7]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight leading-[1.15]">
               Spaces That Inspire Learning
@@ -49,12 +50,12 @@ export function EnvironmentSection() {
               </Button>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Editorial Image Composition (1 Dominant + 3 Secondary) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <ScrollStagger className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Dominant Image (7 cols) */}
-          <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto rounded-lg overflow-hidden border border-[#E2E6E7] shadow-sm group">
+          <ScrollStaggerItem className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto rounded-lg overflow-hidden border border-[#E2E6E7] shadow-sm group">
             <Image
               src={spaces[0].image}
               alt={spaces[0].title}
@@ -70,12 +71,12 @@ export function EnvironmentSection() {
                 {spaces[0].title}
               </h3>
             </div>
-          </div>
+          </ScrollStaggerItem>
 
           {/* 3 Grid Images (5 cols) */}
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
             {spaces.slice(1).map((space, idx) => (
-              <div
+              <ScrollStaggerItem
                 key={idx}
                 className="relative aspect-[16/9] rounded-lg overflow-hidden border border-[#E2E6E7] shadow-sm group"
               >
@@ -95,12 +96,11 @@ export function EnvironmentSection() {
                       {space.title}
                     </h4>
                   </div>
-                  <Eye className="w-4 h-4 text-white/80 group-hover:text-[#F0A080] transition-colors" />
                 </div>
-              </div>
+              </ScrollStaggerItem>
             ))}
           </div>
-        </div>
+        </ScrollStagger>
       </div>
     </section>
   )
