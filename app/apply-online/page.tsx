@@ -709,7 +709,7 @@ export default function ApplyOnlinePage() {
                         For Nursery/School: Full-week attendance (Sunday to Thursday) *
                       </label>
                       <div className="flex flex-wrap gap-3">
-                        {["Nursery", "KG1", "KG2", "Grade 1", "Grade 2"].map((lvl) => (
+                        {["Infants (3–11m)", "Toddlers (12–35m)", "Preschoolers (36–48m)", "Flex-Care (6–48m)"].map((lvl) => (
                           <label key={lvl} className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-md border border-[#E2E6E7] text-xs font-bold text-[#123B43] cursor-pointer">
                             <input
                               type="radio"

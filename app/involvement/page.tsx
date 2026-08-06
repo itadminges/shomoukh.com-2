@@ -1,101 +1,103 @@
 "use client"
 
-import { useRef } from "react"
-import { motion, useInView } from "framer-motion"
-import { Users, GraduationCap, School, Heart } from "lucide-react"
-import { PageHero } from "@/components/page-hero"
-
-const FadeIn = ({ children, delay = 0, x = 0, y = 30 }: { children: React.ReactNode, delay?: number, x?: number, y?: number }) => {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x, y }}
-      animate={isInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y }}
-      transition={{ duration: 0.8, delay }}
-    >
-      {children}
-    </motion.div>
-  )
-}
+import { useState } from "react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Users, Heart, Sparkles, BookOpen, Calendar, ArrowRight } from "lucide-react"
+import { BookATourModal } from "@/components/book-a-tour-modal"
 
 export default function InvolvementPage() {
-  const involvement = [
-    { title: "Parent-Teacher Association", icon: Users, desc: "A collaborative bridge between home and school life." },
-    { title: "Alumni Network", icon: Heart, desc: "Staying connected with our global community of graduates." },
-    { title: "Student Council", icon: GraduationCap, desc: "Empowering student voices and developing leadership skills." },
-  ]
+  const [tourModalOpen, setTourModalOpen] = useState(false)
 
-  const universities = [
-    "Cambridge University", "Stanford University", "Harvard University", "Yale University",
-    "Imperial College London", "Sultan Qaboos University", "Georgetown University", "The University of Liverpool"
+  const initiatives = [
+    {
+      title: "Parent-Teacher Association (PTA)",
+      description: "A collaborative bridge between families and educators, organizing community events, ateliers, and seasonal gatherings.",
+      icon: Users,
+      tag: "Family Partnership"
+    },
+    {
+      title: "Reggio Emilia Parent Workshops",
+      description: "Interactive monthly sessions exploring early childhood inquiry, atelier research at home, and positive parenting strategies.",
+      icon: BookOpen,
+      tag: "Learning Workshops"
+    },
+    {
+      title: "Community Cultural Celebrations",
+      description: "Celebrating Omani National Day, Family Day, and international cultural events together as one nursery family.",
+      icon: Heart,
+      tag: "Cultural Events"
+    }
   ]
 
   return (
-    <main className="min-h-screen bg-white">
-      <PageHero 
-        title="Get Involved" 
-        subtitle="Building a vibrant and supportive school community through active partnership and shared vision."
-      />
+    <div className="min-h-screen bg-[#FCFAF7] font-sans pt-20">
+      {/* Hero */}
+      <section className="bg-gradient-to-b from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 text-[#123B43] py-20 sm:py-24 lg:py-28 pt-28 sm:pt-36 border-b border-[#E2E6E7] relative overflow-hidden">
+        <div className="absolute top-0 right-10 w-96 h-96 bg-[#F0A080]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
-      <section className="py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center mb-20">
-          <FadeIn>
-            <h2 className="text-gold font-bold tracking-[0.4em] uppercase text-[11px] mb-6">Our Community</h2>
-            <p className="text-xl md:text-2xl text-navy leading-[1.8] font-medium italic">
-              We believe in building a strong school ecosystem through active participation and meaningful engagement from all stakeholders.
-            </p>
-          </FadeIn>
-        </div>
-
-        <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
-            {involvement.map((item, i) => (
-              <FadeIn key={i} y={40} delay={0.1 * i}>
-                <div className="bg-white p-10 border border-navy/5 shadow-sm hover:shadow-md transition-all group text-center h-full">
-                  <div className="p-4 bg-navy text-gold w-fit mb-8 mx-auto transition-colors group-hover:bg-gold group-hover:text-white">
-                    <item.icon className="w-8 h-8" />
-                  </div>
-                  <h4 className="font-bold text-lg text-navy uppercase tracking-tight mb-4 group-hover:text-gold transition-colors">{item.title}</h4>
-                  <p className="text-navy/60 text-sm font-medium leading-relaxed">{item.desc}</p>
-                </div>
-              </FadeIn>
-            ))}
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
+          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#F0A080]" />
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
+              PARENT & COMMUNITY INVOLVEMENT
+            </span>
           </div>
 
-          <FadeIn>
-            <div className="bg-navy p-16 text-white relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gold/5 -translate-y-1/2 translate-x-1/2 rounded-full blur-3xl"></div>
-              
-              <div className="relative z-10 text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight uppercase">University Destinations</h2>
-                <p className="text-gold font-bold tracking-[0.3em] uppercase text-xs">Global Academic Excellence</p>
-              </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
+            Building Strong Connections Together
+          </h1>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
-                {universities.map((uni, i) => (
-                  <FadeIn key={i} y={20} delay={0.05 * i}>
-                    <div className="flex flex-col items-center text-center group/item p-6 border border-white/5 hover:border-gold/30 transition-colors">
-                      <div className="p-3 bg-white/5 text-gold mb-6 group-hover/item:scale-110 transition-transform">
-                        <School className="w-6 h-6" />
-                      </div>
-                      <p className="font-bold text-[10px] tracking-widest uppercase leading-loose text-ivory/80 group-hover/item:text-white transition-colors">{uni}</p>
-                    </div>
-                  </FadeIn>
-                ))}
-              </div>
+          <p className="text-base sm:text-xl text-[#385E65] max-w-3xl leading-relaxed font-medium">
+            At Shomoukh Nursery School, we believe parents are the child's primary educators. We invite active participation in our ateliers, workshops, and community events.
+          </p>
 
-              <div className="mt-20 pt-12 border-t border-white/10 text-center">
-                <p className="text-ivory/60 text-sm font-medium italic">
-                  Our graduates are accepted into the world's most prestigious institutions, reflecting the high academic standards at SIS.
-                </p>
-              </div>
-            </div>
-          </FadeIn>
+          <div className="pt-2 flex flex-wrap gap-4 items-center">
+            <Button
+              onClick={() => setTourModalOpen(true)}
+              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+            >
+              Join Our Community
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
         </div>
       </section>
-    </main>
+
+      {/* Initiatives Grid */}
+      <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {initiatives.map((item, idx) => {
+              const IconComp = item.icon
+              return (
+                <div
+                  key={idx}
+                  className="bg-[#FFFDF9] p-8 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-4 hover:border-[#F0A080] hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
+                >
+                  <div className="space-y-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#123B43] text-[#F0A080] flex items-center justify-center shadow-md">
+                      <IconComp className="w-6 h-6" />
+                    </div>
+                    <span className="text-[11px] font-semibold text-[#F0A080] bg-[#FBE8DF] px-2.5 py-1 rounded-md inline-block">
+                      {item.tag}
+                    </span>
+                    <h3 className="text-xl font-bold font-heading text-[#123B43]">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#385E65] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <BookATourModal isOpen={tourModalOpen} onClose={() => setTourModalOpen(false)} />
+    </div>
   )
 }

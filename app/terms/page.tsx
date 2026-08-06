@@ -1,78 +1,73 @@
 "use client"
 
-import { useRef } from "react"
-import { motion, useInView } from "framer-motion"
-import { PageHero } from "@/components/page-hero"
-
-const FadeIn = ({ children, delay = 0, y = 30 }: { children: React.ReactNode, delay?: number, y?: number }) => {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.8, delay }}
-    >
-      {children}
-    </motion.div>
-  )
-}
+import { FileText, Sparkles } from "lucide-react"
 
 export default function TermsPage() {
   const sections = [
     {
-      title: "1. Website Usage",
-      content: "Welcome to the Al Shomoukh International School website. By accessing and using this website, you agree to comply with and be bound by the following terms and conditions of use. If you disagree with any part of these terms, please do not use our website."
+      title: "1. Website & Portal Terms",
+      content: "Welcome to the Shomoukh Nursery School website and digital platforms. By accessing and using our website, parent portal, or application tools, you agree to adhere to these terms and conditions of use."
     },
     {
       title: "2. Intellectual Property",
-      content: "All content on this website, including but not limited to text, graphics, logos, images, and software, is the property of Al Shomoukh International School and is protected by international copyright laws. Any unauthorized use of the content is strictly prohibited."
+      content: "All photographs, atelier curriculum documentation, branding logos, text, and design assets are the intellectual property of Global Education Services L.L.C. and Shomoukh Nursery School, protected under international copyright regulations."
     },
     {
       title: "3. Acceptable Use",
-      content: "You may not use this website in any way that causes or may cause damage to the website or impairment of the availability or accessibility of the website; or in any way which is unlawful, illegal, fraudulent, or harmful."
+      content: "Users may not engage in unlawful data extraction, unauthorized platform access, or malicious distribution of website resources."
     },
     {
-      title: "4. Disclaimer",
-      content: "The information contained on this website is for general information purposes only. While we endeavor to keep the information up to date and correct, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, or suitability of the information."
+      title: "4. Nursery Information & Services Disclaimer",
+      content: "While every effort is made to maintain up-to-date program schedules, fee schedules, and campus details, Shomoukh Nursery School reserves the right to refine academic terms and facility operations as required by Ministry guidelines."
     },
     {
       title: "5. Limitation of Liability",
-      content: "Al Shomoukh International School will not be liable for any loss or damage including without limitation, indirect or consequential loss or damage, or any loss or damage whatsoever arising from loss of data or profits arising out of, or in connection with, the use of this website."
+      content: "Shomoukh Nursery School shall not be held liable for indirect damages arising from external site navigation or network connectivity interruptions."
     },
     {
       title: "6. Governing Law",
-      content: "These terms and conditions are governed by and construed in accordance with the laws of the Sultanate of Oman. Any disputes relating to these terms and conditions will be subject to the exclusive jurisdiction of the courts of Oman."
+      content: "These terms and conditions are governed by and construed in accordance with the laws of the Sultanate of Oman."
     }
   ]
 
   return (
-    <main className="min-h-screen bg-white">
-      <PageHero 
-        title="Terms & Conditions" 
-        subtitle="Governing the use of our digital platforms and your interaction with Al Shomoukh International School's online services."
-      />
-
-      <section className="py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <div className="space-y-20">
-            {sections.map((section, i) => (
-              <FadeIn key={i} delay={0.05 * i}>
-                <div className="group">
-                  <h2 className="font-bold text-2xl text-navy mb-6 uppercase tracking-tight group-hover:text-gold transition-colors duration-300 border-l-2 border-gold pl-6">
-                    {section.title}
-                  </h2>
-                  <p className="text-navy/70 leading-[1.8] font-medium text-lg pl-6">
-                    {section.content}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
+    <div className="min-h-screen bg-[#FCFAF7] font-sans pt-20">
+      {/* Hero */}
+      <section className="bg-gradient-to-b from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 text-[#123B43] py-20 sm:py-24 lg:py-28 pt-28 sm:pt-36 border-b border-[#E2E6E7] relative overflow-hidden">
+        <div className="absolute top-0 right-10 w-96 h-96 bg-[#F0A080]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
+          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
+            <FileText className="w-3.5 h-3.5 text-[#F0A080]" />
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
+              LEGAL TERMS
+            </span>
           </div>
+
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
+            Terms & Conditions
+          </h1>
+
+          <p className="text-base sm:text-xl text-[#385E65] max-w-3xl leading-relaxed font-medium">
+            Governing the use of digital platforms, application services, and website interactions for Shomoukh Nursery School.
+          </p>
         </div>
       </section>
-    </main>
+
+      {/* Sections */}
+      <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
+        <div className="max-w-4xl mx-auto px-6 lg:px-12 space-y-10">
+          {sections.map((section, idx) => (
+            <div key={idx} className="bg-[#FFFDF9] p-8 rounded-2xl border border-[#E2E6E7] space-y-3">
+              <h2 className="text-xl font-bold font-heading text-[#123B43] border-l-4 border-[#F0A080] pl-4">
+                {section.title}
+              </h2>
+              <p className="text-sm text-[#385E65] leading-relaxed pl-4">
+                {section.content}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }

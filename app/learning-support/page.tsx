@@ -1,109 +1,84 @@
 "use client"
 
-import { useRef } from "react"
-import { motion, useInView } from "framer-motion"
-import { Heart, Users, Activity, ShieldCheck, Target, Sparkles } from "lucide-react"
-import { PageHero } from "@/components/page-hero"
-
-const FadeIn = ({ children, delay = 0, x = 0, y = 30 }: { children: React.ReactNode, delay?: number, x?: number, y?: number }) => {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x, y }}
-      animate={isInView ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x, y }}
-      transition={{ duration: 0.8, delay }}
-    >
-      {children}
-    </motion.div>
-  )
-}
+import { useState } from "react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Heart, ShieldCheck, Sparkles, CheckCircle2, ArrowRight } from "lucide-react"
+import { BookATourModal } from "@/components/book-a-tour-modal"
 
 export default function LearningSupportPage() {
+  const [tourModalOpen, setTourModalOpen] = useState(false)
+
   const strategies = [
-    "Individual learning strategies",
-    "Tailored classroom support",
-    "Targeted literacy & numeracy intervention",
-    "Continuous academic monitoring",
-    "Strong parent-teacher collaboration"
+    "Individualized early childhood learning plans",
+    "Tailored atelier and sensory adaptations",
+    "Targeted speech & fine motor support",
+    "Continuous developmental milestone tracking",
+    "Close parent-educator partnership & daily logs"
   ]
 
   return (
-    <main className="min-h-screen bg-white">
-      <PageHero 
-        title="Learning Support" 
-        subtitle="Ensuring every student has the tools, guidance, and environment they need to reach their full potential."
-      />
+    <div className="min-h-screen bg-[#FCFAF7] font-sans pt-20">
+      {/* Hero Banner */}
+      <section className="bg-gradient-to-b from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 text-[#123B43] py-20 sm:py-24 lg:py-28 pt-28 sm:pt-36 border-b border-[#E2E6E7] relative overflow-hidden">
+        <div className="absolute top-0 right-10 w-96 h-96 bg-[#F0A080]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
 
-      <section className="py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <FadeIn>
-            <div className="text-center mb-20">
-              <div className="w-20 h-20 bg-ivory rounded-full flex items-center justify-center mx-auto mb-8 border border-gold/20 shadow-sm relative group overflow-hidden">
-                <div className="absolute inset-0 bg-gold/10 scale-0 group-hover:scale-100 transition-transform duration-500 rounded-full"></div>
-                <Heart className="w-10 h-10 text-gold relative z-10" />
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
+          <div className="inline-flex items-center gap-2 bg-[#FBE8DF] border border-[#F0A080]/30 px-4 py-1.5 rounded-full shadow-xs">
+            <Heart className="w-3.5 h-3.5 text-[#F0A080]" />
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#123B43]">
+              INDIVIDUALIZED CARE & INCLUSION
+            </span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
+            Early Childhood Learning Support
+          </h1>
+
+          <p className="text-base sm:text-xl text-[#385E65] max-w-3xl leading-relaxed font-medium">
+            At Shomoukh Nursery School, we embrace individual neurodiversity and ensure every infant, toddler, and preschooler receives tailored guidance in an inclusive environment.
+          </p>
+
+          <div className="pt-2 flex flex-wrap gap-4 items-center">
+            <Button
+              onClick={() => setTourModalOpen(true)}
+              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+            >
+              Consult Our Specialists
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Strategies Grid */}
+      <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
+              A Collaborative Developmental Framework
+            </h2>
+            <p className="text-base text-[#385E65] leading-relaxed">
+              Our early childhood educators and specialists work hand-in-hand with parents to create a supportive classroom atmosphere where unique strengths are nurtured.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {strategies.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-[#FFFDF9] p-5 rounded-xl border border-[#E2E6E7] shadow-xs flex items-center gap-3 hover:border-[#F0A080]/50 transition-colors"
+              >
+                <CheckCircle2 className="w-5 h-5 text-[#F0A080] shrink-0" />
+                <span className="text-sm font-bold text-[#123B43]">{item}</span>
               </div>
-              <h2 className="text-gold font-bold tracking-[0.4em] uppercase text-[11px] mb-6">Our Commitment</h2>
-              <p className="text-xl md:text-2xl text-navy leading-[1.8] font-medium italic">
-                At Al Shomoukh International School, we embrace neurodiversity and are committed to supporting students with diverse learning requirements through a personalized approach.
-              </p>
-            </div>
-          </FadeIn>
-
-          <FadeIn>
-            <div className="bg-ivory/20 p-12 border border-navy/5 shadow-sm mb-20 relative overflow-hidden group">
-              <div className="absolute top-0 left-0 w-1 h-full bg-gold"></div>
-              <h3 className="font-bold text-2xl text-navy mb-8 tracking-tight uppercase text-center md:text-left">
-                A Collaborative <span className="text-gold">Framework</span>
-              </h3>
-              <p className="text-lg text-navy/70 leading-[1.8] font-medium mb-12">
-                Our Learning Support team works hand-in-hand with subject teachers and parents to create an inclusive environment where academic barriers are identified and addressed early.
-              </p>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-                {strategies.map((item, i) => (
-                  <FadeIn key={i} x={-20} delay={0.05 * i}>
-                    <div className="flex gap-4 items-center">
-                      <span className="text-navy font-bold text-sm uppercase tracking-tight">{item}</span>
-                    </div>
-                  </FadeIn>
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { title: "Empowerment", icon: ShieldCheck, desc: "Building student confidence and self-advocacy skills." },
-              { title: "Achievement", icon: Target, desc: "Setting clear milestones for academic and personal growth." },
-              { title: "Inspiration", icon: Sparkles, desc: "Unlocking unique strengths and specialized talents." }
-            ].map((feature, i) => (
-              <FadeIn key={i} y={40} delay={0.1 * i}>
-                <div className="bg-white p-8 border border-navy/5 text-center group hover:bg-navy hover:text-white transition-all duration-500">
-                  <feature.icon className="w-8 h-8 text-gold mx-auto mb-6 group-hover:scale-110 transition-transform" />
-                  <h4 className="font-bold text-navy uppercase tracking-widest text-xs mb-4 group-hover:text-gold">{feature.title}</h4>
-                  <p className="text-navy/60 text-[13px] font-medium leading-relaxed group-hover:text-ivory/70">{feature.desc}</p>
-                </div>
-              </FadeIn>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Holistic Callout */}
-      <section className="py-24 bg-navy text-white text-center relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none flex items-center justify-center">
-          <Heart className="w-[60vw] h-[60vw] text-gold" />
-        </div>
-        <div className="mx-auto max-w-4xl px-6 relative z-10">
-          <FadeIn>
-            <h2 className="text-3xl font-bold uppercase tracking-tight mb-8 italic">"Every child learns differently, and every child can succeed."</h2>
-            <div className="h-1 w-20 bg-gold mx-auto"></div>
-          </FadeIn>
-        </div>
-      </section>
-    </main>
+      <BookATourModal isOpen={tourModalOpen} onClose={() => setTourModalOpen(false)} />
+    </div>
   )
 }

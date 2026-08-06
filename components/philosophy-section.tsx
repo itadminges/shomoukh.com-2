@@ -31,8 +31,9 @@ export function PhilosophySection() {
       description:
         "We view children as naturally curious, competent, and full of potential. Our curriculum encourages them to explore, question, experiment, and express ideas through multi-sensory experiences.",
       tags: ["#UniquePotential", "#CuriosityFirst", "#MultiSensory"],
-      image: "/images/preschool.png",
-      imageAlt: "Children engaging in Reggio Emilia inquiry learning"
+      image: "/images/program_preschool.png",
+      imageAlt: "Children engaging in Reggio Emilia inquiry learning",
+      imageCaption: "Sensory & inquiry ateliers fostering natural curiosity and self-expression."
     },
     {
       id: "environment-educator",
@@ -44,7 +45,8 @@ export function PhilosophySection() {
         "Our classrooms and ateliers are light-filled, open-ended environments curated with natural materials. Every corner invites research, artistic expression, and independent discovery.",
       tags: ["#NaturalLight", "#OpenAteliers", "#ReggioSpace"],
       image: "/images/about_nursery.png",
-      imageAlt: "Natural light atelier classroom design"
+      imageAlt: "Natural light atelier classroom design",
+      imageCaption: "Thoughtfully curated spaces encouraging independent research and creative discovery."
     },
     {
       id: "learning-relationships",
@@ -55,8 +57,9 @@ export function PhilosophySection() {
       description:
         "Deep learning thrives through connection. Children collaborate in small project groups, guided by attentive educators and supported by an active parent community.",
       tags: ["#ParentPartnership", "#SmallGroups", "#CommunityEthos"],
-      image: "/images/nursery_activities.png",
-      imageAlt: "Children collaborating in small group activities"
+      image: "/images/hero_nursery.png",
+      imageAlt: "Children collaborating in small group activities",
+      imageCaption: "Co-constructing knowledge through meaningful dialogue, empathy, and peer collaboration."
     }
   ]
 
