@@ -66,6 +66,7 @@ export function PartnersSlider() {
                       src={partner.logo}
                       alt={partner.alt}
                       fill
+                      sizes="(min-width: 768px) 260px, (min-width: 640px) 240px, 200px"
                       className="object-contain p-2 transition-transform duration-300"
                     />
                   </div>

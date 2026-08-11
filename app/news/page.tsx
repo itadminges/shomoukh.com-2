@@ -105,7 +105,7 @@ export default function NewsPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="bg-white border border-[#E2E6E7] rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 hover:border-[#F0A080] transition-colors">
             <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto bg-[#123B43]/5">
-              <Image src={featuredArticle.image} alt={featuredArticle.title} fill className="object-cover" />
+              <Image src={featuredArticle.image} alt={featuredArticle.title} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
             </div>
             <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
@@ -168,7 +168,7 @@ export default function NewsPage() {
                 className="bg-white border border-[#E2E6E7] rounded-2xl overflow-hidden shadow-sm hover:border-[#F0A080] hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer group"
               >
                 <div className="relative aspect-[16/10] bg-[#123B43]/5">
-                  <Image src={art.image} alt={art.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={art.image} alt={art.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
@@ -206,7 +206,7 @@ export default function NewsPage() {
               <h2 className="text-2xl font-bold font-heading">{activeArticle.title}</h2>
               <span className="text-xs text-[#385E65] block">{activeArticle.date}</span>
               <div className="relative aspect-[16/9] rounded-xl overflow-hidden my-4 border border-[#E2E6E7]">
-                <Image src={activeArticle.image} alt={activeArticle.title} fill className="object-cover" />
+                <Image src={activeArticle.image} alt={activeArticle.title} fill sizes="(min-width: 768px) 672px, 100vw" className="object-cover" />
               </div>
               <p className="text-sm text-[#385E65] leading-relaxed">{activeArticle.content}</p>
             </div>

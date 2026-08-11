@@ -48,6 +48,7 @@ export function GalleryPreviewSection() {
                 src={item.src}
                 alt={item.title}
                 fill
+                sizes="(min-width: 768px) 25vw, 100vw"
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#123B43]/70 via-transparent to-transparent" />

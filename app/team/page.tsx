@@ -105,6 +105,7 @@ export default function TeamPage() {
                     src={member.image}
                     alt={member.name}
                     fill
+                    sizes="144px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -156,6 +157,7 @@ export default function TeamPage() {
                       src={t.image}
                       alt={t.name}
                       fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

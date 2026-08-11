@@ -26,7 +26,7 @@ export function PageHero({ title, subtitle, backgroundImage = "/hero-bg.png", qu
   return (
     <section 
       ref={containerRef}
-      className="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden bg-navy"
+      className="relative min-h-[440px] flex items-center justify-center overflow-hidden bg-[#123B43]"
     >
       {/* Background Media Layer */}
       <motion.div 
@@ -41,7 +41,7 @@ export function PageHero({ title, subtitle, backgroundImage = "/hero-bg.png", qu
           className="object-cover opacity-40 scale-105"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/40 to-navy/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#123B43]/60 via-[#123B43]/40 to-[#123B43]/80" />
       </motion.div>
 
       {/* Content Layer */}
@@ -62,20 +62,20 @@ export function PageHero({ title, subtitle, backgroundImage = "/hero-bg.png", qu
               className="h-10 md:h-12 w-auto object-contain bg-white/95 px-4 py-1.5 rounded-lg shadow-md"
             />
             <div className="flex items-center gap-3">
-              <div className="h-[1px] w-6 bg-gold/50" />
-              <span className="text-gold font-bold tracking-[0.4em] uppercase text-[10px]">
+              <div className="h-[1px] w-6 bg-[#F0A080]/50" />
+              <span className="text-[#F0A080] font-bold tracking-normal uppercase text-[10px]">
                 Al Shomoukh International School
               </span>
-              <div className="h-[1px] w-6 bg-gold/50" />
+              <div className="h-[1px] w-6 bg-[#F0A080]/50" />
             </div>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.1] mb-6 tracking-tight uppercase font-bold text-balance">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl text-white leading-[1.08] mb-6 tracking-normal font-bold text-balance">
             {title}
           </h1>
           
           {subtitle && (
-            <p className="text-sm md:text-base text-ivory/80 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+            <p className="text-sm md:text-base text-white/80 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
               {subtitle}
             </p>
           )}
@@ -85,8 +85,8 @@ export function PageHero({ title, subtitle, backgroundImage = "/hero-bg.png", qu
               <p className="text-lg md:text-xl text-white/90 italic font-medium leading-relaxed">
                 "{quote.text}"
               </p>
-              <p className="mt-4 text-gold font-bold tracking-widest uppercase text-[10px]">
-                — {quote.author}
+              <p className="mt-4 text-[#F0A080] font-bold tracking-normal uppercase text-[10px]">
+                {quote.author}
               </p>
             </div>
           )}

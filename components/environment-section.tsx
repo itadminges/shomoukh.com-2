@@ -60,6 +60,7 @@ export function EnvironmentSection() {
               src={spaces[0].image}
               alt={spaces[0].title}
               fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
               className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#123B43]/80 via-[#123B43]/20 to-transparent" />
@@ -84,6 +85,7 @@ export function EnvironmentSection() {
                   src={space.image}
                   alt={space.title}
                   fill
+                  sizes="(min-width: 1024px) 42vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#123B43]/80 via-transparent to-transparent" />

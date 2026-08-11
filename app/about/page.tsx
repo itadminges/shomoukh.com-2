@@ -91,6 +91,7 @@ export default function AboutPage() {
                 src="/images/about_nursery.png"
                 alt="Shomoukh Early Childhood Nursery Campus"
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#123B43]/60 via-transparent to-transparent" />

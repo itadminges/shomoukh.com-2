@@ -1,11 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
-import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Sparkles, Palette, Sun, Lightbulb, Gamepad2, Music, Drama as DramaIcon, Trophy, Layers, ArrowRight } from "lucide-react"
+import { Sparkles, Palette, Lightbulb, Gamepad2, Music, Drama as DramaIcon, Trophy, Layers, ArrowRight } from "lucide-react"
 import { BookATourModal } from "@/components/book-a-tour-modal"
+import { VisualPageHero } from "@/components/visual-page-hero"
 
 export default function EnrichmentPage() {
   const [tourModalOpen, setTourModalOpen] = useState(false)
@@ -14,17 +13,17 @@ export default function EnrichmentPage() {
     {
       title: "Clay Atelier",
       icon: Layers,
-      description: "Children are experimenting with clay, a soft and natural material with a smooth or floury texture that can be shaped by the gestures of their hand or using various tools."
+      description: "Children shape, press, roll, and build with clay while strengthening their hands and learning how materials respond."
     },
     {
       title: "Art Atelier",
       icon: Palette,
-      description: "Children have access to stimulating resources and they are encouraged to use multiple ways and symbolic languages, tools, and materials to express themselves."
+      description: "Children use paint, paper, natural objects, and recycled materials to show what they notice, imagine, and understand."
     },
     {
       title: "Digital Atelier",
       icon: Lightbulb,
-      description: "Children use light in different forms as well as analogical and digital tools to investigate and research new connections, learning strategies, and explore the area of logic and imagination."
+      description: "Light, shadow, projection, and simple digital tools help children test ideas and make new connections."
     }
   ]
 
@@ -32,48 +31,52 @@ export default function EnrichmentPage() {
     {
       title: "Project",
       icon: Lightbulb,
-      description: "At Shomoukh, we follow a project-based approach that helps children further explore their ideas and make connections with the world around them. These ideas are normally generated through brainstorming and careful observations of each child's individual interests."
+      description: "Teachers listen closely to children's questions, then guide small-group projects that let those ideas grow over time."
     },
     {
       title: "Tiny Town",
       icon: Gamepad2,
-      description: "A pretend play area that helps children learn about themselves and balance their own ideas with others. Pretend play requires thinking strategies and promotes the development of skills and knowledge."
+      description: "A pretend-play space where children practise language, cooperation, turn-taking, and everyday problem solving."
     },
     {
       title: "Sensory",
       icon: Sparkles,
-      description: "Children are engaged in activities that promote play, creativity, and exploration, while stimulating their senses. Sensory play plays an important role in brain development as it encourages the use of problem-solving strategies and supports language development."
+      description: "Water, sand, texture, sound, and movement invite children to explore calmly and build early thinking skills."
     },
     {
       title: "Music",
       icon: Music,
-      description: "Music activities balance the body and mind and also improve children's ability to learn. Our children are exposed to music from a very young age to develop all of their potentials and talents."
+      description: "Songs, rhythm, instruments, and movement support listening, memory, confidence, and joyful group participation."
     },
     {
       title: "Drama",
       icon: DramaIcon,
-      description: "Through role playing, our students act out assigned roles related to favorite stories. Puppetry is also a beloved form of art. These activities promote communication, improve social skills, and help students become more confident in life from an early age."
+      description: "Role play, storytelling, and puppets help children speak clearly, listen to others, and step into new ideas."
     },
     {
       title: "ECA & PE",
       icon: Trophy,
-      description: "Through Extra Curricular Activities including Physical Education and Sports, our children are given opportunities to explore new interests, make new friends, and build various skills in different environments."
+      description: "Movement, games, and extra activities give children space to build coordination, confidence, and friendships."
     }
   ]
 
   return (
     <div className="min-h-screen bg-white font-sans pt-20">
       {/* Page Hero */}
-      <section className="bg-gradient-to-b from-[#FBE8DF]/40 via-white to-white text-[#123B43] py-16 sm:py-20 lg:py-24 pt-28 sm:pt-32 border-b border-[#E2E6E7] relative overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-4">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-3xl leading-[1.15] text-[#123B43]">
-            Shomoukh Fun Space: Smart & Innovative Learning
-          </h1>
-          <p className="text-base sm:text-lg text-[#385E65] max-w-2xl leading-relaxed font-medium">
-            Spaces and activities designed to inspire imagination, research, sensory discovery, and hands-on expression.
-          </p>
-        </div>
-      </section>
+      <VisualPageHero
+        title="Enrichments and Ateliers"
+        description="Practical, joyful spaces where children work with materials, movement, music, role play, and light."
+        image="/images/env_outdoor.png"
+        imageAlt="Children exploring Shomoukh outdoor learning spaces"
+      >
+        <Button
+          onClick={() => setTourModalOpen(true)}
+          className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-sm font-bold px-8 py-3.5 rounded-md transition-all shadow-md inline-flex items-center gap-2"
+        >
+          Book a Visit
+          <ArrowRight className="w-4 h-4" />
+        </Button>
+      </VisualPageHero>
 
       {/* Shomoukh Ateliers Section */}
       <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
@@ -83,7 +86,7 @@ export default function EnrichmentPage() {
               Shomoukh Ateliers
             </h2>
             <p className="text-base text-[#385E65] leading-relaxed">
-              Shomoukh ateliers are viewed as spaces where a group of children work together, using their imagination, creativity, and knowledge to experiment with different materials, technologies, and tools, under the encouragement and supervision of the Atelierista (artist). The Atelier is not just an art corner but rather a place of research where kids are invited to experiment.
+              Our ateliers are working spaces, not display corners. Children investigate clay, art materials, light, and simple tools with the support of an atelierista and classroom teachers.
             </p>
           </div>
 
@@ -96,7 +99,7 @@ export default function EnrichmentPage() {
                     <IconComp className="w-6 h-6" />
                   </div>
                   <h3 className="text-xl font-bold font-heading text-[#123B43]">{atelier.title}</h3>
-                  <p className="text-xs text-[#385E65] leading-relaxed">{atelier.description}</p>
+                  <p className="text-sm text-[#385E65] leading-relaxed">{atelier.description}</p>
                 </div>
               )
             })}
@@ -112,7 +115,7 @@ export default function EnrichmentPage() {
               Our Activities
             </h2>
             <p className="text-base text-[#385E65] leading-relaxed">
-              Vibrant activities structured to promote curiosity, social interaction, physical wellbeing, and confidence.
+              Daily enrichment is woven into the nursery week so children can practise new skills in natural, playful ways.
             </p>
           </div>
 
@@ -126,7 +129,7 @@ export default function EnrichmentPage() {
                       <IconComp className="w-6 h-6" />
                     </div>
                     <h3 className="text-xl font-bold font-heading text-[#123B43]">{act.title}</h3>
-                    <p className="text-xs text-[#385E65] leading-relaxed">{act.description}</p>
+                    <p className="text-sm text-[#385E65] leading-relaxed">{act.description}</p>
                   </div>
                 </div>
               )
@@ -136,7 +139,7 @@ export default function EnrichmentPage() {
           <div className="pt-6 text-center">
             <Button
               onClick={() => setTourModalOpen(true)}
-              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded-md transition-all shadow-md inline-flex items-center gap-2"
+              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-sm font-bold px-8 py-3.5 rounded-md transition-all shadow-md inline-flex items-center gap-2"
             >
               Book a Visit to Explore Enrichments
               <ArrowRight className="w-4 h-4" />

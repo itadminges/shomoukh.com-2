@@ -35,6 +35,7 @@ export function IntroSection() {
                 src="/images/about_nursery.png"
                 alt="Shomoukh Early Childhood Learning Environment"
                 fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
                 className="object-cover object-center"
               />
             </div>

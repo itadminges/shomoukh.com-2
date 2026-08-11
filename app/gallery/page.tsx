@@ -120,6 +120,7 @@ export default function GalleryPage() {
                   src={item.src}
                   alt={item.title}
                   fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover object-center group-hover:scale-108 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#123B43]/90 via-[#123B43]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
@@ -148,6 +149,7 @@ export default function GalleryPage() {
                 src={activeImage}
                 alt="Enlarged gallery photo"
                 fill
+                sizes="100vw"
                 className="object-contain"
               />
               <button

@@ -12,13 +12,14 @@ export function HeroSection() {
 
   return (
     <>
-      <section className="relative min-h-[85vh] lg:min-h-[90vh] flex items-center justify-center bg-[#FFFFFF] overflow-hidden font-sans">
+      <section className="relative min-h-[84vh] lg:min-h-[88vh] flex items-center justify-center bg-[#FFFFFF] overflow-hidden font-sans">
         {/* Photographic Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/hero_nursery.png"
             alt="Shomoukh Early Childhood Education Nursery Classroom"
             fill
+            sizes="100vw"
             priority
             className="object-cover object-center scale-105 transition-transform duration-1000"
           />
@@ -43,8 +44,8 @@ export function HeroSection() {
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight leading-[1.1] text-[#123B43]">
-              The First & Only Reggio Emilia Inspired Nursery School
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-normal leading-[1.08] text-[#123B43]">
+              The First and Only Reggio Emilia Inspired Nursery School
             </h1>
 
             {/* Supporting Copy */}
@@ -56,7 +57,7 @@ export function HeroSection() {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Button
                 onClick={() => setTourModalOpen(true)}
-                className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-7 py-3.5 rounded-md transition-all shadow-md flex items-center gap-2"
+                className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-normal font-bold px-7 py-3.5 rounded-md transition-all shadow-md flex items-center gap-2"
               >
                 <Calendar className="w-4 h-4" />
                 Book a Visit
@@ -64,7 +65,7 @@ export function HeroSection() {
 
               <Link href="/apply-online">
                 <Button
-                  className="bg-[#E5DA7D] hover:bg-[#D8CB6B] text-[#123B43] text-xs uppercase tracking-wider font-bold px-7 py-3.5 rounded-md transition-all shadow-md flex items-center gap-2"
+                  className="bg-[#E5DA7D] hover:bg-[#D8CB6B] text-[#123B43] text-xs uppercase tracking-normal font-bold px-7 py-3.5 rounded-md transition-all shadow-md flex items-center gap-2"
                 >
                   Apply Online
                   <ArrowRight className="w-4 h-4" />
@@ -73,9 +74,9 @@ export function HeroSection() {
 
               <Link
                 href="/about"
-                className="text-xs uppercase tracking-wider font-bold text-[#123B43] hover:text-[#F0A080] underline underline-offset-4 ml-2 transition-colors"
+                className="text-xs uppercase tracking-normal font-bold text-[#123B43] hover:text-[#F0A080] underline underline-offset-4 ml-2 transition-colors"
               >
-                Discover Shomoukh →
+                Discover Shomoukh
               </Link>
             </div>
           </div>

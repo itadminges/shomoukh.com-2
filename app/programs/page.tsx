@@ -7,19 +7,16 @@ import { Button } from "@/components/ui/button"
 import {
   CheckCircle2,
   Clock,
-  Calendar,
   ArrowRight,
   BookOpen,
   Users,
   Compass,
   Sparkles,
-  Building2,
-  Palette,
-  Sun,
-  ShieldCheck
+  Sun
 } from "lucide-react"
 import { BookATourModal } from "@/components/book-a-tour-modal"
 import { AdmissionsCTASection } from "@/components/admissions-cta-section"
+import { VisualPageHero } from "@/components/visual-page-hero"
 
 export default function ProgramsPage() {
   const [tourModalOpen, setTourModalOpen] = useState(false)
@@ -28,23 +25,23 @@ export default function ProgramsPage() {
     {
       title: "Reggio Emilia Model",
       description:
-        "Thoughtfully and carefully designed nursery schools, programs, and schedules – all created with the needs of both children and parents in mind.",
+        "Children learn through observation, conversation, materials, and long-form projects shaped by their interests.",
       icon: Sparkles,
-      tag: "Child-Centered Discovery"
+      tag: "Child-led inquiry"
     },
     {
       title: "Inspired Teachers",
       description:
-        "Dedicated early childhood professionals fully engaged in teaching careers, who benefit from our award-winning training and ongoing support.",
+        "Our educators observe closely, document learning, and plan experiences that meet each age group with care.",
       icon: Users,
-      tag: "Reggio Trained Educators"
+      tag: "Attentive educators"
     },
     {
-      title: "Proven Early EYFS Approach",
+      title: "EYFS Foundation",
       description:
-        "Research-informed curriculum designed by experienced educators to inspire children not just to learn, but to think on their own.",
+        "EYFS milestones give clear structure while the Reggio approach keeps learning active, expressive, and meaningful.",
       icon: Compass,
-      tag: "EYFS + Reggio Synergy"
+      tag: "Clear early-years goals"
     }
   ]
 
@@ -55,7 +52,7 @@ export default function ProgramsPage() {
       age: "3–11 months",
       hours: "8:30 AM - 1:30 PM",
       description:
-        "Providing your baby's brain with a strong foundation for learning, sensory exploration, and emotional security.",
+        "Gentle routines, sensory play, and close relationships help babies feel safe, settled, and ready to explore.",
       image: "/images/program_infants.png",
       tag: "Nurturing Care"
     },
@@ -65,7 +62,7 @@ export default function ProgramsPage() {
       age: "12–35 months",
       hours: "8:30 AM - 1:30 PM",
       description:
-        "Your child will explore the world around them, develop language skills, and form positive relations with peers.",
+        "Toddlers build language, movement, independence, and early friendships through hands-on daily experiences.",
       image: "/images/program_toddlers.png",
       tag: "Active Inquiry"
     },
@@ -75,7 +72,7 @@ export default function ProgramsPage() {
       age: "36–48 months",
       hours: "8:30 AM - 1:30 PM",
       description:
-        "Your child will build early literacy, mathematical concepts, and confidence to meet complex creative challenges.",
+        "Preschoolers practise early literacy, number sense, collaboration, and creative thinking before the next stage.",
       image: "/images/program_preschool.png",
       tag: "School Readiness"
     },
@@ -85,7 +82,7 @@ export default function ProgramsPage() {
       age: "6–48 months",
       hours: "7:00 AM - 4:00 PM",
       description:
-        "To meet the individual needs of working families, we provide extended Pre-Care and After-Care enrichment.",
+        "Extended care gives working families a calm, familiar setting before and after the core nursery day.",
       image: "/images/program_flexcare.png",
       tag: "Extended Hours"
     }
@@ -111,46 +108,35 @@ export default function ProgramsPage() {
   return (
     <div className="min-h-screen bg-[#FCFAF7] font-sans pt-20">
       {/* 01. Page Hero */}
-      <section className="bg-gradient-to-b from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 text-[#123B43] py-20 sm:py-24 lg:py-28 pt-28 sm:pt-36 border-b border-[#E2E6E7] relative overflow-hidden">
-        {/* Soft Ambient Background Glows */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#F0A080]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
-            Our Promise to Families
-          </h1>
-
-          <p className="text-base sm:text-xl text-[#385E65] max-w-3xl leading-relaxed font-medium">
-            Capturing the joys of childhood, nurturing each child's unique curiosity, and paving the way for lifelong success through the Reggio Emilia model.
-          </p>
-
-          <div className="pt-2 flex flex-wrap gap-4 items-center">
-            <Button
-              onClick={() => setTourModalOpen(true)}
-              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2"
-            >
-              Book a Guided Tour
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Link href="/admissions">
-              <Button variant="outline" className="border-[#123B43]/20 text-[#123B43] hover:border-[#123B43] text-xs uppercase tracking-wider font-bold px-7 py-3.5 rounded-lg transition-all">
-                Apply for Enrollment
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <VisualPageHero
+        title="Programs for Every Early Stage"
+        description="Age-appropriate care and learning for children from infancy through preschool, guided by Reggio Emilia and EYFS."
+        image="/images/program_preschool.png"
+        imageAlt="Shomoukh preschool learning environment"
+      >
+        <Button
+          onClick={() => setTourModalOpen(true)}
+          className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-sm font-bold px-8 py-3.5 rounded-md shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+        >
+          Book a Guided Tour
+          <ArrowRight className="w-4 h-4" />
+        </Button>
+        <Link href="/admissions">
+          <Button variant="outline" className="border-[#123B43]/20 text-[#123B43] hover:border-[#123B43] text-sm font-bold px-7 py-3.5 rounded-md transition-all">
+            Apply for Enrollment
+          </Button>
+        </Link>
+      </VisualPageHero>
 
       {/* 02. The Shomoukh Difference */}
       <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-3xl space-y-4">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-tight">
-              12 Months of Learning & Enrichment
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-normal">
+              A Nursery Year That Supports Family Life
             </h2>
             <p className="text-base text-[#385E65] leading-relaxed">
-              Shomoukh operates twelve (12) months per year across three academic terms plus a fun-filled summer camp. Working in small groups, children explore their environment, refine multi-sensory skills, and construct deep understanding together.
+              Shomoukh runs across three academic terms, with summer camp options and extended-care support. Children learn in small groups with teachers who know them well.
             </p>
           </div>
 
@@ -161,19 +147,19 @@ export default function ProgramsPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-[#FFFDF9] p-8 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-4 hover:border-[#F0A080] hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
+                  className="bg-[#FFFDF9] p-8 rounded-md border border-[#E2E6E7] shadow-sm space-y-4 hover:border-[#F0A080] transition-colors group flex flex-col justify-between"
                 >
                   <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#123B43] text-[#F0A080] flex items-center justify-center shadow-md">
+                    <div className="w-12 h-12 rounded-md bg-[#123B43] text-[#F0A080] flex items-center justify-center shadow-md">
                       <IconComp className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-semibold text-[#F0A080] bg-[#FBE8DF] px-2.5 py-1 rounded-md inline-block">
+                    <span className="text-xs font-semibold text-[#F0A080] bg-[#FBE8DF] px-2.5 py-1 rounded-md inline-block">
                       {pillar.tag}
                     </span>
                     <h3 className="text-xl font-bold font-heading text-[#123B43]">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs text-[#385E65] leading-relaxed">
+                    <p className="text-sm text-[#385E65] leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
@@ -189,41 +175,41 @@ export default function ProgramsPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* EYFS & Reggio */}
-            <div className="bg-white p-8 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-4 hover:shadow-md transition-shadow">
-              <div className="w-10 h-10 rounded-lg bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
+            <div className="bg-white p-8 rounded-md border border-[#E2E6E7] shadow-sm space-y-4 hover:border-[#F0A080] transition-colors">
+              <div className="w-10 h-10 rounded-md bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
                 <BookOpen className="w-5 h-5 text-[#F0A080]" />
               </div>
               <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                 EYFS & Reggio Integration
               </h3>
-              <p className="text-xs text-[#385E65] leading-relaxed">
-                We blend the UK Early Years Foundation Stage (EYFS) standards with the Reggio Emilia philosophy. This provides rigorous developmental benchmarks alongside child-led project work.
+              <p className="text-sm text-[#385E65] leading-relaxed">
+                EYFS gives clear developmental goals while Reggio Emilia keeps the learning hands-on, social, and connected to children's ideas.
               </p>
             </div>
 
             {/* The Teacher */}
-            <div className="bg-white p-8 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-4 hover:shadow-md transition-shadow">
-              <div className="w-10 h-10 rounded-lg bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
+            <div className="bg-white p-8 rounded-md border border-[#E2E6E7] shadow-sm space-y-4 hover:border-[#F0A080] transition-colors">
+              <div className="w-10 h-10 rounded-md bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
                 <Users className="w-5 h-5 text-[#F0A080]" />
               </div>
               <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                 The Teacher as Researcher
               </h3>
-              <p className="text-xs text-[#385E65] leading-relaxed">
-                Educators observe, document, and co-construct learning paths alongside children, provoking critical thinking and creative dialogue.
+              <p className="text-sm text-[#385E65] leading-relaxed">
+                Teachers watch, listen, document, and plan next steps so learning grows from what children are actually doing.
               </p>
             </div>
 
             {/* The Environment */}
-            <div className="bg-white p-8 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-4 hover:shadow-md transition-shadow">
-              <div className="w-10 h-10 rounded-lg bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
+            <div className="bg-white p-8 rounded-md border border-[#E2E6E7] shadow-sm space-y-4 hover:border-[#F0A080] transition-colors">
+              <div className="w-10 h-10 rounded-md bg-[#FBE8DF] text-[#123B43] flex items-center justify-center">
                 <Sun className="w-5 h-5 text-[#F0A080]" />
               </div>
               <h3 className="text-2xl font-bold font-heading text-[#123B43]">
                 "The Third Teacher"
               </h3>
-              <p className="text-xs text-[#385E65] leading-relaxed">
-                Our light-filled classrooms, ateliers, and outdoor areas serve as dynamic learning partners, inviting open exploration and social connection.
+              <p className="text-sm text-[#385E65] leading-relaxed">
+                Classrooms, ateliers, outdoor areas, and the piazza are arranged so children can choose, test, revisit, and share their work.
               </p>
             </div>
           </div>
@@ -235,10 +221,10 @@ export default function ProgramsPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
-              Age-Tailored Programs (6 Months – 4 Years)
+              Age-Tailored Programs
             </h2>
             <p className="text-base text-[#385E65] leading-relaxed">
-              Every program is carefully structured around the child's developmental phase, providing optimal teacher-to-child ratios and specialized ateliers.
+              Each program is planned around the child's age, daily rhythm, growing independence, and need for secure relationships.
             </p>
           </div>
 
@@ -246,13 +232,14 @@ export default function ProgramsPage() {
             {ageGroups.map((group) => (
               <div
                 key={group.id}
-                className="bg-white rounded-2xl border border-[#E2E6E7] shadow-sm overflow-hidden flex flex-col justify-between hover:border-[#F0A080] hover:shadow-xl transition-all group"
+                className="bg-white rounded-md border border-[#E2E6E7] shadow-sm overflow-hidden flex flex-col justify-between hover:border-[#F0A080] transition-colors group"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#123B43]/5">
                   <Image
                     src={group.image}
                     alt={group.title}
                     fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-3 left-3 bg-[#123B43] text-[#F0A080] text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
@@ -268,7 +255,7 @@ export default function ProgramsPage() {
                     <h3 className="text-xl font-bold font-heading text-[#123B43]">
                       {group.title}
                     </h3>
-                    <p className="text-xs text-[#385E65] leading-relaxed">
+                    <p className="text-sm text-[#385E65] leading-relaxed">
                       {group.description}
                     </p>
                   </div>
@@ -284,7 +271,7 @@ export default function ProgramsPage() {
                   <div className="pt-3">
                     <Link
                       href={`/programs/${group.id}`}
-                      className="text-xs uppercase tracking-wider font-bold text-[#F0A080] hover:text-[#E08E6E] flex items-center gap-1.5 transition-colors"
+                      className="text-sm font-bold text-[#F0A080] hover:text-[#E08E6E] flex items-center gap-1.5 transition-colors"
                     >
                       Explore Details
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -305,7 +292,7 @@ export default function ProgramsPage() {
               Atelier & Campus Facilities
             </h2>
             <p className="text-base text-[#385E65] leading-relaxed">
-              Purpose-built spaces that encourage curiosity, creative expression, safety, and physical movement.
+              Spaces are calm, bright, and practical, with clear areas for art, movement, pretend play, reading, gardening, and outdoor discovery.
             </p>
           </div>
 
@@ -313,7 +300,7 @@ export default function ProgramsPage() {
             {facilities.map((facility, fIdx) => (
               <div
                 key={fIdx}
-                className="bg-white p-5 rounded-xl border border-[#E2E6E7] shadow-xs flex items-center gap-3 hover:border-[#F0A080]/50 transition-colors"
+                className="bg-white p-5 rounded-md border border-[#E2E6E7] shadow-xs flex items-center gap-3 hover:border-[#F0A080]/50 transition-colors"
               >
                 <CheckCircle2 className="w-5 h-5 text-[#F0A080] shrink-0" />
                 <span className="text-sm font-bold text-[#123B43]">{facility}</span>
@@ -324,7 +311,7 @@ export default function ProgramsPage() {
           <div className="pt-6 text-center">
             <Button
               onClick={() => setTourModalOpen(true)}
-              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded-lg transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2"
+              className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-sm font-bold px-8 py-3.5 rounded-md transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2"
             >
               Schedule a Visit to Our Spaces
               <ArrowRight className="w-4 h-4" />

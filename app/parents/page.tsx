@@ -1,29 +1,28 @@
 "use client"
 
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Monitor, Smartphone, Download, UserCheck, ShieldCheck, ArrowUpRight, Bell, Calendar, Camera } from "lucide-react"
+import { Monitor, Smartphone, Download, UserCheck, ShieldCheck, ArrowUpRight, Calendar, Camera } from "lucide-react"
+import { VisualPageHero } from "@/components/visual-page-hero"
 
 export default function ParentsPage() {
   const portalFeatures = [
     {
       title: "Real-time Activity Logs",
-      description: "Receive updates, photos, and notes on your child's daily explorations, atelier work, and meals.",
+      description: "Follow daily notes, photos, meals, rest, and classroom moments in one place.",
       icon: Camera
     },
     {
       title: "Direct Educator Messaging",
-      description: "Communicate directly with lead teachers and administration in a secure environment.",
+      description: "Send practical questions to teachers and the nursery team through the portal.",
       icon: UserCheck
     },
     {
       title: "Event Calendar & Notices",
-      description: "Stay informed about upcoming nursery events, parent workshops, and term dates.",
+      description: "Check nursery events, parent workshops, reminders, and term dates.",
       icon: Calendar
     },
     {
       title: "Digital Attendance & Health",
-      description: "Track check-in times, health logs, and emergency contact details securely.",
+      description: "Keep attendance, health notes, and emergency contact details up to date.",
       icon: ShieldCheck
     }
   ]
@@ -31,26 +30,22 @@ export default function ParentsPage() {
   return (
     <div className="min-h-screen bg-white font-sans pt-20">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-[#FBE8DF]/40 via-white to-white text-[#123B43] py-16 sm:py-20 lg:py-24 pt-28 sm:pt-32 border-b border-[#E2E6E7] relative overflow-hidden">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-4">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-3xl leading-[1.15] text-[#123B43]">
-            Shomoukh Parents Portal
-          </h1>
-          <p className="text-base sm:text-lg text-[#385E65] max-w-2xl leading-relaxed font-medium">
-            Access the parent portal for multiple platforms to stay seamlessly connected with your child's daily learning journey.
-          </p>
-        </div>
-      </section>
+      <VisualPageHero
+        title="Parents Portal"
+        description="Stay connected with your child's nursery day through the web portal or mobile app."
+        image="/images/hero_nursery.png"
+        imageAlt="Shomoukh nursery classroom for parent communication"
+      />
 
       {/* Main Access Cards */}
       <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
-              Choose Your Platform
+              Choose Your Access
             </h2>
             <p className="text-base text-[#385E65] leading-relaxed">
-              Sign in via web browser or download the dedicated mobile app for your mobile devices.
+              Use the web portal from a desktop browser, or download the app for your phone.
             </p>
           </div>
 
@@ -62,15 +57,15 @@ export default function ParentsPage() {
                   <Monitor className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-bold font-heading text-[#123B43]">Web-App Portal</h3>
-                <p className="text-xs text-[#385E65] leading-relaxed">
-                  Click the link & sign in to the Shomoukh nursery school's parent portal directly from any desktop or laptop browser.
+                  <p className="text-sm text-[#385E65] leading-relaxed">
+                  Sign in to the Shomoukh parent portal from any desktop or laptop browser.
                 </p>
               </div>
               <a
                 href="https://portal.alshomoukh.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#123B43] hover:bg-[#0E2E35] text-white text-xs uppercase tracking-wider font-bold py-3.5 rounded-md transition-all shadow-sm flex items-center justify-center gap-2"
+                className="w-full bg-[#123B43] hover:bg-[#0E2E35] text-white text-sm font-bold py-3.5 rounded-md transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 Sign In to Web Portal
                 <ArrowUpRight className="w-4 h-4 text-[#F0A080]" />
@@ -84,15 +79,15 @@ export default function ParentsPage() {
                   <Smartphone className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-bold font-heading text-[#123B43]">iOS App</h3>
-                <p className="text-xs text-[#385E65] leading-relaxed">
-                  Download Shomoukh nursery school's app for your iOS devices from the Apple App Store.
+                  <p className="text-sm text-[#385E65] leading-relaxed">
+                  Download the Shomoukh parent app for iPhone and iPad.
                 </p>
               </div>
               <a
                 href="https://apps.apple.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold py-3.5 rounded-md transition-all shadow-sm flex items-center justify-center gap-2"
+                className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white text-sm font-bold py-3.5 rounded-md transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 Download for iOS
@@ -106,15 +101,15 @@ export default function ParentsPage() {
                   <Smartphone className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-bold font-heading text-[#123B43]">Android App</h3>
-                <p className="text-xs text-[#385E65] leading-relaxed">
-                  Download Shomoukh nursery school's app for your Android devices from Google Play.
+                  <p className="text-sm text-[#385E65] leading-relaxed">
+                  Download the Shomoukh parent app for Android phones and tablets.
                 </p>
               </div>
               <a
                 href="https://play.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white text-xs uppercase tracking-wider font-bold py-3.5 rounded-md transition-all shadow-sm flex items-center justify-center gap-2"
+                className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white text-sm font-bold py-3.5 rounded-md transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 Download for Android
@@ -129,7 +124,7 @@ export default function ParentsPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-[#123B43]">
-              What You Can Do on the Parent Portal
+              What Parents Can Do
             </h2>
           </div>
 
@@ -142,7 +137,7 @@ export default function ParentsPage() {
                     <IconComp className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg font-bold font-heading text-[#123B43]">{feat.title}</h3>
-                  <p className="text-xs text-[#385E65] leading-relaxed">{feat.description}</p>
+                  <p className="text-sm text-[#385E65] leading-relaxed">{feat.description}</p>
                 </div>
               )
             })}

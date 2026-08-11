@@ -198,6 +198,7 @@ export function PhilosophySection() {
                   src={pillars[activePillar].image}
                   alt={pillars[activePillar].title}
                   fill
+                  sizes="(min-width: 1024px) 42vw, 100vw"
                   className="object-cover object-center transition-all duration-700 ease-out group-hover:scale-105"
                   priority
                 />
@@ -247,4 +248,3 @@ export function PhilosophySection() {
     </section>
   )
 }
-

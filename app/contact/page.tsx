@@ -1,9 +1,11 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Phone, Mail, MapPin, Send, CheckCircle2, Calendar, Sparkles, Clock } from "lucide-react"
+import { Phone, Mail, MapPin, Send, CheckCircle2, Calendar, Clock, Navigation } from "lucide-react"
 import { BookATourModal } from "@/components/book-a-tour-modal"
+import { VisualPageHero } from "@/components/visual-page-hero"
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -22,110 +24,148 @@ export default function ContactPage() {
     setSubmitted(true)
   }
 
+  const campuses = [
+    {
+      name: "Al Mouj Campus",
+      label: "Main community hub",
+      address: "Al Mouj Main Street, Main Community Hub, Muscat, Sultanate of Oman",
+      phone: "+968 24555515",
+      phoneHref: "tel:+96824555515",
+      email: "info.almouj@shomoukh.com",
+      emailHref: "mailto:info.almouj@shomoukh.com",
+      image: "/school_building_premium.png",
+    },
+    {
+      name: "Al Qurm Campus",
+      label: "Shatti Al Qurm",
+      address: "Al Suraj St, Shatti Al Qurm Way 3046, Bldg 355, Muscat, Sultanate of Oman",
+      phone: "+968 24600610",
+      phoneHref: "tel:+96824600610",
+      email: "info.alqurum@shomoukh.com",
+      emailHref: "mailto:info.alqurum@shomoukh.com",
+      image: "/panorama.jpg",
+    },
+  ]
+
   return (
     <div className="min-h-screen bg-[#FCFAF7] font-sans pt-20">
       {/* 01. Page Hero */}
-      <section className="bg-gradient-to-b from-[#FFFDF9] via-[#FDF5F0] to-[#FBE8DF]/40 text-[#123B43] py-20 sm:py-24 lg:py-28 pt-28 sm:pt-36 border-b border-[#E2E6E7] relative overflow-hidden">
-        <div className="absolute top-0 right-10 w-96 h-96 bg-[#F0A080]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#123B43]/5 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 relative z-10 space-y-5">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-heading tracking-tight max-w-4xl leading-[1.15] text-[#123B43]">
-            Our Campus Locations in Muscat
-          </h1>
-
-          <p className="text-base sm:text-xl text-[#385E65] max-w-3xl leading-relaxed font-medium">
-            Our admissions and admin teams are available across two convenient nursery campuses in Muscat to assist you with program inquiries, campus tours, and enrollment.
-          </p>
-        </div>
-      </section>
+      <VisualPageHero
+        title="Contact Shomoukh"
+        description="Speak with our admissions team, book a campus visit, or ask a question about programs, timings, and enrollment."
+        image="/school_building_premium.png"
+        imageAlt="Shomoukh campus building in Muscat"
+      >
+        <Button
+          onClick={() => setTourModalOpen(true)}
+          className="bg-[#F0A080] hover:bg-[#E08E6E] text-white text-sm font-bold px-8 py-3.5 rounded-md shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+        >
+          <Calendar className="w-4 h-4" />
+          Book a Visit
+        </Button>
+      </VisualPageHero>
 
       {/* 02. Two Campuses Cards */}
-      <section className="py-20 border-b border-[#E2E6E7] bg-white">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Al Mouj Campus */}
-            <div className="bg-[#FFFDF9] p-8 lg:p-10 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-6 hover:border-[#F0A080] hover:shadow-xl transition-all duration-300 group">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#123B43] text-[#F0A080] flex items-center justify-center shadow-md">
-                    <MapPin className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-[#F0A080] uppercase tracking-wider block">
-                      Main Hub Campus
-                    </span>
-                    <h3 className="text-2xl font-bold font-heading text-[#123B43]">
-                      Al Mouj Campus
-                    </h3>
-                  </div>
-                </div>
-              </div>
+      <section className="py-20 lg:py-28 border-b border-[#E2E6E7] bg-white">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-12 space-y-12">
+          <div className="max-w-3xl space-y-3">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[#123B43] tracking-normal">
+              Two Campuses in Muscat
+            </h2>
+            <p className="text-base text-[#385E65] leading-relaxed">
+              Choose the campus that best fits your family. Both locations support admissions inquiries, tours, and nursery enrollment.
+            </p>
+          </div>
 
-              <div className="space-y-3 text-sm text-[#385E65] pt-2">
-                <p className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#F0A080] shrink-0 mt-1" />
-                  <span>Al Mouj Main Street, Main Community Hub, Muscat, Sultanate of Oman</span>
-                </p>
-                <p className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#F0A080] shrink-0" />
-                  <a href="tel:+96824555515" className="text-[#123B43] font-bold hover:text-[#F0A080] transition-colors">
-                    +968 24555515
-                  </a>
-                </p>
-                <p className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#F0A080] shrink-0" />
-                  <a href="mailto:info.almouj@shomoukh.com" className="text-[#123B43] font-medium hover:underline">
-                    info.almouj@shomoukh.com
-                  </a>
-                </p>
-                <p className="flex items-center gap-3 pt-2 text-xs font-semibold text-[#123B43]">
-                  <Clock className="w-4 h-4 text-[#F0A080] shrink-0" />
-                  Hours: Sun – Thu, 7:00 AM – 4:00 PM
-                </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-5 bg-[#123B43] text-white rounded-md overflow-hidden min-h-[420px] relative">
+              <Image
+                src="/panorama.jpg"
+                alt="Muscat campus area overview"
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-cover opacity-45"
+              />
+              <div className="absolute inset-0 bg-[#123B43]/55" />
+              <div className="relative z-10 h-full p-8 lg:p-10 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <span className="text-sm font-bold text-[#F0A080]">Campus network</span>
+                  <h3 className="text-3xl font-bold font-heading leading-tight">
+                    Al Mouj and Al Qurm
+                  </h3>
+                  <p className="text-sm text-white/85 leading-relaxed">
+                    Two convenient nursery locations connected by one admissions team, shared standards, and the same early-years approach.
+                  </p>
+                </div>
+
+                <div className="relative mt-10 py-8">
+                  <div className="absolute left-8 right-8 top-1/2 h-px bg-white/35" />
+                  {campuses.map((campus, idx) => (
+                    <div
+                      key={campus.name}
+                      className={`relative z-10 inline-flex w-1/2 flex-col ${idx === 0 ? "items-start" : "items-end"} gap-3`}
+                    >
+                      <div className="w-14 h-14 rounded-full bg-[#F0A080] text-white flex items-center justify-center shadow-lg">
+                        <MapPin className="w-6 h-6" />
+                      </div>
+                      <div className={`${idx === 0 ? "text-left" : "text-right"}`}>
+                        <p className="text-sm font-bold">{campus.name}</p>
+                        <p className="text-xs text-white/75">{campus.label}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Al Qurm Campus */}
-            <div className="bg-[#FFFDF9] p-8 lg:p-10 rounded-2xl border border-[#E2E6E7] shadow-sm space-y-6 hover:border-[#F0A080] hover:shadow-xl transition-all duration-300 group">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#123B43] text-[#F0A080] flex items-center justify-center shadow-md">
-                    <MapPin className="w-6 h-6" />
+            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {campuses.map((campus) => (
+                <div key={campus.name} className="bg-[#FFFDF9] rounded-md border border-[#E2E6E7] shadow-sm overflow-hidden hover:border-[#F0A080] transition-colors">
+                  <div className="relative aspect-[4/3] bg-[#123B43]/5">
+                    <Image
+                      src={campus.image}
+                      alt={`${campus.name} visual`}
+                      fill
+                      sizes="(min-width: 1024px) 29vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
                   </div>
-                  <div>
-                    <span className="text-[11px] font-semibold text-[#F0A080] uppercase tracking-wider block">
-                      Shatti Al Qurm Campus
-                    </span>
-                    <h3 className="text-2xl font-bold font-heading text-[#123B43]">
-                      Al Qurm Campus
-                    </h3>
+                  <div className="p-6 space-y-5">
+                    <div className="flex items-start gap-3">
+                      <div className="w-11 h-11 rounded-md bg-[#123B43] text-[#F0A080] flex items-center justify-center shrink-0">
+                        <Navigation className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <span className="text-xs font-semibold text-[#F0A080] block">{campus.label}</span>
+                        <h3 className="text-2xl font-bold font-heading text-[#123B43]">{campus.name}</h3>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3 text-sm text-[#385E65]">
+                      <p className="flex items-start gap-3">
+                        <MapPin className="w-4 h-4 text-[#F0A080] shrink-0 mt-1" />
+                        <span>{campus.address}</span>
+                      </p>
+                      <p className="flex items-center gap-3">
+                        <Phone className="w-4 h-4 text-[#F0A080] shrink-0" />
+                        <a href={campus.phoneHref} className="text-[#123B43] font-bold hover:text-[#F0A080] transition-colors">
+                          {campus.phone}
+                        </a>
+                      </p>
+                      <p className="flex items-center gap-3">
+                        <Mail className="w-4 h-4 text-[#F0A080] shrink-0" />
+                        <a href={campus.emailHref} className="text-[#123B43] font-medium hover:underline">
+                          {campus.email}
+                        </a>
+                      </p>
+                      <p className="flex items-center gap-3 pt-2 text-sm font-semibold text-[#123B43]">
+                        <Clock className="w-4 h-4 text-[#F0A080] shrink-0" />
+                        Hours: Sun - Thu, 7:00 AM - 4:00 PM
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <div className="space-y-3 text-sm text-[#385E65] pt-2">
-                <p className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#F0A080] shrink-0 mt-1" />
-                  <span>Al Suraj St, Shatti Al Qurm Way 3046, Bldg 355, Muscat, Sultanate of Oman</span>
-                </p>
-                <p className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#F0A080] shrink-0" />
-                  <a href="tel:+96824600610" className="text-[#123B43] font-bold hover:text-[#F0A080] transition-colors">
-                    +968 24600610
-                  </a>
-                </p>
-                <p className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-[#F0A080] shrink-0" />
-                  <a href="mailto:info.alqurum@shomoukh.com" className="text-[#123B43] font-medium hover:underline">
-                    info.alqurum@shomoukh.com
-                  </a>
-                </p>
-                <p className="flex items-center gap-3 pt-2 text-xs font-semibold text-[#123B43]">
-                  <Clock className="w-4 h-4 text-[#F0A080] shrink-0" />
-                  Hours: Sun – Thu, 7:00 AM – 4:00 PM
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -136,24 +176,24 @@ export default function ContactPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Form Column */}
-            <div className="lg:col-span-7 bg-white p-8 lg:p-12 rounded-3xl border border-[#E2E6E7] shadow-xl space-y-6">
+            <div className="lg:col-span-7 bg-white p-8 lg:p-12 rounded-md border border-[#E2E6E7] shadow-sm space-y-6">
               <div className="space-y-2">
                 <h2 className="text-3xl font-bold font-heading text-[#123B43]">
-                  We Would Love to Hear From You
+                  Send an Inquiry
                 </h2>
                 <p className="text-sm text-[#385E65]">
-                  Fill in the form below and our admissions coordinator will respond within 24 hours.
+                  Share your details and our admissions coordinator will follow up.
                 </p>
               </div>
 
               {submitted ? (
-                <div className="p-8 bg-[#FBE8DF]/50 border border-[#F0A080]/30 rounded-2xl text-center space-y-4">
+                <div className="p-8 bg-[#FBE8DF]/50 border border-[#F0A080]/30 rounded-md text-center space-y-4">
                   <CheckCircle2 className="w-12 h-12 text-[#F0A080] mx-auto" />
                   <h3 className="text-2xl font-bold font-heading text-[#123B43]">
-                    Inquiry Received!
+                    Inquiry Received
                   </h3>
                   <p className="text-sm text-[#385E65]">
-                    Thank you for reaching out to Shomoukh Nursery. Our team will contact you shortly.
+                    Thank you for contacting Shomoukh. Our team will be in touch shortly.
                   </p>
                 </div>
               ) : (
@@ -168,7 +208,7 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-md border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
                         placeholder="e.g. Sarah Al Hinai"
                       />
                     </div>
@@ -181,7 +221,7 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-md border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
                         placeholder="e.g. sarah@example.com"
                       />
                     </div>
@@ -197,7 +237,7 @@ export default function ContactPage() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-md border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
                         placeholder="+968 9XXXXXXX"
                       />
                     </div>
@@ -208,7 +248,7 @@ export default function ContactPage() {
                       <select
                         value={formData.campus}
                         onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all bg-white"
+                        className="w-full px-4 py-3 rounded-md border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all bg-white"
                       >
                         <option value="Al Mouj Campus">Al Mouj Campus</option>
                         <option value="Al Qurm Campus">Al Qurm Campus</option>
@@ -224,14 +264,14 @@ export default function ContactPage() {
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
-                      placeholder="Ask any questions about programs, fees, or campus tours..."
+                      className="w-full px-4 py-3 rounded-md border border-[#E2E6E7] focus:border-[#F0A080] focus:ring-2 focus:ring-[#F0A080]/20 text-sm outline-none transition-all"
+                      placeholder="Ask about programs, fees, campus tours, or availability..."
                     />
                   </div>
 
                   <Button
                     type="submit"
-                    className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white font-bold uppercase tracking-wider py-4 rounded-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                    className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white font-bold py-4 rounded-md shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
                   >
                     <Send className="w-4 h-4" />
                     Submit Inquiry
@@ -241,25 +281,23 @@ export default function ContactPage() {
             </div>
 
             {/* Quick Tour Booking Card */}
-            <div className="lg:col-span-5 bg-gradient-to-b from-[#123B43] to-[#1A4B55] text-white p-8 lg:p-10 rounded-3xl shadow-xl space-y-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-[#F0A080]/10 rounded-full blur-2xl pointer-events-none" />
-
-              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#F0A080] block">
-                EXPERIENCE SHOMOUKH
+            <div className="lg:col-span-5 bg-[#123B43] text-white p-8 lg:p-10 rounded-md shadow-sm space-y-6 relative overflow-hidden">
+              <span className="text-xs font-bold text-[#F0A080] block">
+                Campus tours
               </span>
 
               <h3 className="text-2xl sm:text-3xl font-bold font-heading">
-                Prefer a Guided Tour of Our Ateliers?
+                Prefer to Visit First?
               </h3>
 
               <p className="text-sm text-white/80 leading-relaxed">
-                Book a personalized campus walk-through with our early childhood specialists. Observe children engaged in the Reggio Emilia ateliers and outdoor learning spaces.
+                Book a guided visit with our admissions team and see the classrooms, ateliers, and outdoor learning spaces.
               </p>
 
               <div className="pt-4">
                 <Button
                   onClick={() => setTourModalOpen(true)}
-                  className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white font-bold uppercase tracking-wider py-4 rounded-lg shadow-md transition-all flex items-center justify-center gap-2"
+                  className="w-full bg-[#F0A080] hover:bg-[#E08E6E] text-white font-bold py-4 rounded-md shadow-md transition-all flex items-center justify-center gap-2"
                 >
                   <Calendar className="w-4 h-4" />
                   Schedule a Visit Now
