@@ -66,8 +66,8 @@ export default function EnrichmentPage() {
       <VisualPageHero
         title="Enrichments and Ateliers"
         description="Practical, joyful spaces where children work with materials, movement, music, role play, and light."
-        image="/images/env_outdoor.png"
-        imageAlt="Children exploring Shomoukh outdoor learning spaces"
+        image="/images/enrichment_hero.png"
+        imageAlt="Children engaging in Shomoukh atelier and enrichment activities"
       >
         <Button
           onClick={() => setTourModalOpen(true)}
