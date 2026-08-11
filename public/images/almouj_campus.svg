@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="moujSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7BB8D4"/>
+      <stop offset="60%" stop-color="#E2F1F8"/>
+      <stop offset="100%" stop-color="#FFFDF9"/>
+    </linearGradient>
+    <linearGradient id="moujSea" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E545E"/>
+      <stop offset="100%" stop-color="#2D7B88"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#123B43" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Sky & Sea Background -->
+  <rect width="800" height="600" fill="url(#moujSky)"/>
+  <path d="M 0 280 C 250 260 550 290 800 270 L 800 360 L 0 360 Z" fill="url(#moujSea)" opacity="0.6"/>
+
+  <!-- Al Mouj Modern Marina Campus Facade -->
+  <g transform="translate(120, 180)" filter="url(#shadow)">
+    <!-- Main Villa Body -->
+    <rect x="0" y="80" width="560" height="260" rx="16" fill="#FFFFFF" stroke="#E2E6E7" stroke-width="4"/>
+    
+    <!-- Floor-to-Ceiling Windows -->
+    <rect x="40" y="120" width="140" height="180" rx="8" fill="#123B43"/>
+    <rect x="52" y="132" width="56" height="156" fill="#6BA39C" opacity="0.5"/>
+    <rect x="114" y="132" width="56" height="156" fill="#6BA39C" opacity="0.5"/>
+
+    <rect x="210" y="120" width="140" height="180" rx="8" fill="#123B43"/>
+    <rect x="222" y="132" width="56" height="156" fill="#6BA39C" opacity="0.5"/>
+    <rect x="284" y="132" width="56" height="156" fill="#6BA39C" opacity="0.5"/>
+
+    <!-- Entrance Arch -->
+    <rect x="380" y="140" width="140" height="200" rx="12" fill="#F0A080"/>
+    <path d="M 410 340 L 410 240 C 410 200 490 200 490 240 L 490 340 Z" fill="#123B43"/>
+
+    <!-- Roofline Trim -->
+    <rect x="0" y="60" width="560" height="20" rx="4" fill="#E8B86D"/>
+  </g>
+
+  <!-- Foreground Landscaping & Palm Trees -->
+  <g transform="translate(60, 360)">
+    <!-- Lawn -->
+    <path d="M -60 80 Q 400 30 860 80 L 860 240 L -60 240 Z" fill="#5F8E73"/>
+    
+    <!-- Palm Trees -->
+    <path d="M 60 140 C 70 50 110 0 130 -60" fill="none" stroke="#523B28" stroke-width="12"/>
+    <circle cx="130" cy="-60" r="50" fill="#3D6E53"/>
+
+    <path d="M 660 140 C 650 50 610 0 590 -60" fill="none" stroke="#523B28" stroke-width="12"/>
+    <circle cx="590" cy="-60" r="50" fill="#3D6E53"/>
+  </g>
+
+  <!-- Location Badge -->
+  <g transform="translate(40, 40)" filter="url(#shadow)">
+    <rect x="0" y="0" width="280" height="56" rx="28" fill="#123B43"/>
+    <text x="24" y="35" font-family="sans-serif" font-weight="bold" font-size="16" fill="#F0A080">📍 Al Mouj Campus</text>
+  </g>
+</svg>

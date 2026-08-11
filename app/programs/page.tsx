@@ -111,8 +111,8 @@ export default function ProgramsPage() {
       <VisualPageHero
         title="Programs for Every Early Stage"
         description="Age-appropriate care and learning for children from infancy through preschool, guided by Reggio Emilia and EYFS."
-        image="/images/program_preschool.png"
-        imageAlt="Shomoukh preschool learning environment"
+        image="/images/programs_hero.png"
+        imageAlt="Shomoukh early childhood learning environment"
       >
         <Button
           onClick={() => setTourModalOpen(true)}

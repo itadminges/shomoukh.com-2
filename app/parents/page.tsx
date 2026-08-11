@@ -33,8 +33,8 @@ export default function ParentsPage() {
       <VisualPageHero
         title="Parents Portal"
         description="Stay connected with your child's nursery day through the web portal or mobile app."
-        image="/images/hero_nursery.png"
-        imageAlt="Shomoukh nursery classroom for parent communication"
+        image="/images/parents_hero.png"
+        imageAlt="Shomoukh parent and child accessing mobile app updates"
       />
 
       {/* Main Access Cards */}

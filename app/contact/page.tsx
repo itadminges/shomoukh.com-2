@@ -33,7 +33,7 @@ export default function ContactPage() {
       phoneHref: "tel:+96824555515",
       email: "info.almouj@shomoukh.com",
       emailHref: "mailto:info.almouj@shomoukh.com",
-      image: "/school_building_premium.png",
+      image: "/images/almouj_campus.svg",
     },
     {
       name: "Al Qurm Campus",
@@ -43,7 +43,7 @@ export default function ContactPage() {
       phoneHref: "tel:+96824600610",
       email: "info.alqurum@shomoukh.com",
       emailHref: "mailto:info.alqurum@shomoukh.com",
-      image: "/panorama.jpg",
+      image: "/images/alqurm_campus.svg",
     },
   ]
 
@@ -53,8 +53,8 @@ export default function ContactPage() {
       <VisualPageHero
         title="Contact Shomoukh"
         description="Speak with our admissions team, book a campus visit, or ask a question about programs, timings, and enrollment."
-        image="/school_building_premium.png"
-        imageAlt="Shomoukh campus building in Muscat"
+        image="/images/contact_hero.png"
+        imageAlt="Shomoukh luxury nursery campus facade in Muscat"
       >
         <Button
           onClick={() => setTourModalOpen(true)}
@@ -80,11 +80,11 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             <div className="lg:col-span-5 bg-[#123B43] text-white rounded-md overflow-hidden min-h-[420px] relative">
               <Image
-                src="/panorama.jpg"
-                alt="Muscat campus area overview"
+                src="/images/campus_network_bg.svg"
+                alt="Muscat campus network connecting Al Mouj and Al Qurm"
                 fill
                 sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover opacity-45"
+                className="object-cover opacity-60"
               />
               <div className="absolute inset-0 bg-[#123B43]/55" />
               <div className="relative z-10 h-full p-8 lg:p-10 flex flex-col justify-between">

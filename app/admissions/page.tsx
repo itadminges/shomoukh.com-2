@@ -58,8 +58,8 @@ export default function AdmissionsPage() {
       <VisualPageHero
         title="Admissions at Shomoukh"
         description="We accept applications throughout the year, subject to space availability. Our team will help you choose the right program and campus."
-        image="/images/about_nursery.png"
-        imageAlt="Shomoukh nursery classroom and admissions environment"
+        image="/images/admissions_hero.png"
+        imageAlt="Shomoukh nursery admissions lounge and family welcome"
       >
         <Button
           onClick={() => setTourModalOpen(true)}
